@@ -1,0 +1,91 @@
+{% assign posts_count = site.posts.size %}
+{% if posts_count > 0 %}
+
+  {% assign default_start = site.posts.last.date | date: "%Y-%m-%d" %}
+  {% assign start_date = site.bootcamp_start | default: default_start %}
+  {% assign start = start_date | date: "%s" | plus: 0 %}
+
+  {% assign rows = "" | split: "" %}
+  {% for post in site.posts %}
+    {% assign elapsed = post.date | date: "%s" | plus: 0 | minus: start %}
+    {% if elapsed < 0 %}{% assign elapsed = 0 %}{% endif %}
+    {% assign wk = elapsed | divided_by: 604800 | plus: 1 %}
+    {% assign key = wk | prepend: "000" | slice: -3, 3 %}
+    {% assign rows = rows | push: key %}
+  {% endfor %}
+
+  {% assign week_keys = rows | uniq | sort | reverse %}
+  {% assign weeks_shown = include.weeks | default: 2 | plus: 0 %}
+  {% assign per_week = include.per_week | default: 3 | plus: 0 %}
+
+  <div class="card">
+
+    <div class="sec-head">
+      <span class="sec-dot"></span>
+      <h2>{{ include.title | default: "이번 주 학습 흐름" }}</h2>
+      {% if week_keys.size > weeks_shown %}
+        <a href="{{ '/timeline/' | relative_url }}" class="sec-more">전체 흐름 &rarr;</a>
+      {% endif %}
+    </div>
+
+    <div class="tl-weeks">
+      {% for key in week_keys limit: weeks_shown %}
+        {% assign wk_num = key | plus: 0 %}
+        {% assign is_now = forloop.first %}
+
+        {% assign wk_posts = "" | split: "" %}
+        {% for post in site.posts %}
+          {% if rows[forloop.index0] == key %}
+            {% assign wk_posts = wk_posts | push: forloop.index0 %}
+          {% endif %}
+        {% endfor %}
+
+        {% assign newest_i = wk_posts.first | plus: 0 %}
+        {% assign oldest_i = wk_posts.last | plus: 0 %}
+        {% assign newest = site.posts[newest_i] %}
+        {% assign oldest = site.posts[oldest_i] %}
+
+        <div class="tl-week{% if is_now %} is-now{% endif %}">
+
+          <div class="tl-week-head">
+            <span class="tl-week-no">Week {{ wk_num }}</span>
+            <span class="tl-week-range">
+              {%- if wk_posts.size > 1 -%}
+                {{ oldest.date | date: "%m.%d" }} - {{ newest.date | date: "%m.%d" }}
+              {%- else -%}
+                {{ newest.date | date: "%m.%d" }}
+              {%- endif -%}
+            </span>
+          </div>
+
+          <div class="tl-rail" aria-hidden="true">
+            {% assign dots = wk_posts.size %}
+            {% if dots > per_week %}{% assign dots = per_week %}{% endif %}
+            {% for i in (1..dots) %}
+              <span class="tl-rail-dot" style="left: {% if dots == 1 %}0{% else %}{{ forloop.index0 | times: 100 | divided_by: dots | plus: 0 }}{% endif %}%"></span>
+            {% endfor %}
+          </div>
+
+          <div class="tl-items">
+            {% for idx in wk_posts limit: per_week %}
+              {% assign i = idx | plus: 0 %}
+              {% assign p = site.posts[i] %}
+              <a class="tl-item" href="{{ p.url | relative_url }}">
+                <span class="tl-item-date">{{ p.date | date: "%m.%d" }}</span>
+                <span class="tl-item-title">{{ p.title }}</span>
+              </a>
+            {% endfor %}
+          </div>
+
+          {% if wk_posts.size > per_week %}
+            {% assign rest = wk_posts.size | minus: per_week %}
+            <div class="tl-more">+ {{ rest }}편 더</div>
+          {% endif %}
+
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+{% endif %}

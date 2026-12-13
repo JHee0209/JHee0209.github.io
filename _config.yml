@@ -1,0 +1,31 @@
+title: zoohi's portfolio
+description: 정주희의 포트폴리오와 개발 학습 기록
+remote_theme: mmistakes/jekyll-theme-basically-basic@1.4.5
+baseurl: ""
+url: "https://jhee0209.github.io"
+
+bootcamp_start: 2026-08-24   # 주차 계산 기준 (그 주 월요일)
+blog_start: 2026-08-26       # 실제 시작일, 일수 계산용
+
+github_username: JHee0209
+author:
+  name: zoohi
+
+# 프로젝트는 _projects/ 폴더의 마크다운 파일 하나가 한 페이지가 된다
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+# 저장소 관리용 파일은 사이트에 올리지 않는다
+exclude:
+  - README.md
+  - CLAUDE.md
+  - .claude

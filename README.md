@@ -1,2 +1,80 @@
 # JHee0209.github.io
-정주희 포트폴리오 페이지 입니다.
+
+zoohi's portfolio — 정주희의 포트폴리오와 기술 블로그입니다. → https://jhee0209.github.io
+
+GitHub Pages가 Jekyll로 자동 빌드합니다. `main`에 push하면 1~2분 뒤 사이트에 반영됩니다.
+
+## 페이지 구성
+
+| 주소 | 내용 | 파일 |
+|---|---|---|
+| `/` | 홈 (소개 · 최근 프로젝트 3개 · 최근 글) | `index.html` |
+| `/projects/` | 프로젝트 목록 (팀 / 개인 탭, `/projects/#personal`은 개인 탭) | `projects.html` |
+| `/projects/이름/` | 프로젝트 상세 | `_projects/이름.md` |
+| `/blog/` | Tech Blog 홈 | `blog.md` |
+| `/about/` | 자기소개 · Skills · GitHub | `about.md` |
+
+## 프로젝트 추가하기
+
+`_projects/` 폴더에 마크다운 파일 하나를 만들면 목록과 홈에 자동으로 붙는다. `type`에 따라 프로젝트 페이지의 「팀 프로젝트」 · 「개인 프로젝트」 탭에 나뉘어 들어가고, 홈의 「최근 프로젝트」에는 종류와 상관없이 시작일이 늦은 순서로 3개가 보인다. 기존 `_projects/locori.md`를 복사해서 고치는 게 가장 빠르다.
+
+```yaml
+---
+title: 프로젝트 이름
+type: personal                # team(팀 프로젝트) 또는 personal(개인 프로젝트)
+order: 4                      # 표시 순서 (작을수록 앞)
+start: 2027-01-05             # 시작일. 홈 「최근 프로젝트」는 이 날짜가 늦은 순서로 3개
+summary: 한 줄 소개
+period: 2027.01.05 – 01.20
+team: 팀 이름 · 4명            # 개인 프로젝트면 이 줄을 지운다
+role: 내 역할 한 줄
+thumbnail: /assets/images/projects/이름-cover.jpg
+accent: "#2F63B8"             # 포인트 색
+tint: "#EAF1FB"               # 연한 배경 색
+stack: [Java 21, Spring Boot]
+links:
+  - label: 서비스 바로가기
+    url: https://...
+    kind: live                # live 또는 code
+  - label: GitHub 저장소
+    url: https://github.com/...
+    kind: code
+files:                        # 발표 자료 (선택)
+  - label: 발표 자료
+    url: /assets/files/이름.pdf
+metrics:                      # 상단 숫자 카드 (선택)
+  - value: "20,001 → 1"
+    label: 설명
+highlights:                   # 목록 카드에 나오는 요약 3줄
+  - ...
+gallery:                      # 하단 이미지 (선택)
+  - src: /assets/images/projects/이름-1.jpg
+    caption: 설명
+---
+
+## 어떤 서비스인가요
+본문은 마크다운으로 자유롭게 쓴다.
+```
+
+- 상세 페이지에서는 첫 번째 `##` 섹션까지만 보이고, 그다음 내용은 흐릿하게 조금만 보이다가 「전체 내용 보기」를 눌러야 펼쳐진다. 가장 먼저 보여 줄 내용을 첫 섹션에 쓴다.
+
+- 이미지는 `assets/images/projects/`, PDF는 `assets/files/`에 넣는다.
+- 파일 이름은 영문 소문자와 하이픈만 쓴다.
+
+## 블로그 글 쓰기
+
+`_posts/YYYY-MM-DD-제목.md`로 만든다. 글쓰기 규칙과 Front Matter 양식은 `CLAUDE.md`에 있다.
+
+## 그 밖에 고칠 곳
+
+- About의 **Skills** 목록: `_data/skills.yml` (직접 맡아 쓴 기술만)
+- 홈의 소개 문장, 역할 타이핑 문구, 터미널에 나오는 하이라이트: `index.html`
+- 상단 메뉴: `_layouts/default.html`
+- 포트폴리오 화면 스타일: `assets/css/portfolio.css`
+
+## 로컬에서 미리 보기
+
+```bash
+bundle exec jekyll serve
+# http://localhost:4000
+```

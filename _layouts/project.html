@@ -1,0 +1,193 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+
+{% assign sorted = site.projects | sort: "order" %}
+{% for p in sorted %}
+  {% if p.url == page.url %}
+    {% assign idx = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+{% assign prev_idx = idx | minus: 1 %}
+{% assign next_idx = idx | plus: 1 %}
+
+<div class="pf-page" style="--accent: {{ page.accent | default: '#4a3aff' }}; --tint: {{ page.tint | default: '#f1eeff' }};">
+  <div class="pf-bg" aria-hidden="true"></div>
+
+  <header class="pj-hero">
+    <div class="pf-wrap pj-hero-grid">
+      <div class="pj-hero-text pf-rise">
+        <a class="pj-back" href="{{ '/projects/' | relative_url }}">&larr; 모든 프로젝트</a>
+        <p class="pj-kicker">{% if page.type == 'personal' %}PERSONAL{% else %}TEAM{% endif %} PROJECT · {{ page.period }}</p>
+        <h1 class="pj-title">{{ page.title }}</h1>
+        <p class="pj-summary">{{ page.summary }}</p>
+
+        <dl class="pj-meta">
+          <div><dt>기간</dt><dd>{{ page.period }}</dd></div>
+          {% if page.team %}<div><dt>팀</dt><dd>{{ page.team }}</dd></div>{% endif %}
+          <div><dt>내 역할</dt><dd>{{ page.role }}</dd></div>
+        </dl>
+
+        <div class="pj-actions">
+          {% for l in page.links %}
+          <a class="pf-btn{% if l.kind == 'live' %} is-primary{% endif %}" href="{{ l.url }}" target="_blank" rel="noopener">
+            {% if l.kind == 'code' %}{% include icon-github.html %}{% else %}{% include icon-external.html %}{% endif %}
+            {{ l.label }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <figure class="pj-cover pf-rise d2">
+        <img src="{{ page.thumbnail | relative_url }}" alt="{{ page.title }} 발표 표지" loading="eager">
+      </figure>
+    </div>
+  </header>
+
+  <div class="pf-wrap">
+    {% if page.metrics %}
+    <section class="pj-metrics pf-rise d3" aria-label="주요 수치">
+      {% for m in page.metrics %}
+      <div class="pj-metric">
+        <strong>{{ m.value }}</strong>
+        <span>{{ m.label }}</span>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <div class="pj-body">
+      <article class="pf-prose">
+        {{ content }}
+      </article>
+
+      <aside class="pj-side">
+        <section class="pf-card">
+          <h2 class="pj-side-title">기술 스택</h2>
+          <div class="pf-pills">
+            {% for s in page.stack %}<span class="pf-pill">{{ s }}</span>{% endfor %}
+          </div>
+        </section>
+
+        {% if page.files %}
+        <section class="pf-card">
+          <h2 class="pj-side-title">발표 자료</h2>
+          <ul class="pj-files">
+            {% for f in page.files %}
+            <li>
+              <a href="{{ f.url | relative_url }}" target="_blank" rel="noopener">
+                <span class="pj-file-icon" aria-hidden="true">PDF</span>
+                <span>{{ f.label }}</span>
+                <span class="pj-file-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        <section class="pf-card">
+          <h2 class="pj-side-title">바로가기</h2>
+          <ul class="pj-files">
+            {% for l in page.links %}
+            <li>
+              <a href="{{ l.url }}" target="_blank" rel="noopener">
+                <span class="pj-file-icon is-link" aria-hidden="true">{% if l.kind == 'code' %}{% include icon-github.html %}{% else %}{% include icon-external.html %}{% endif %}</span>
+                <span>{{ l.label }}</span>
+                <span class="pj-file-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    {% if page.gallery %}
+    <section class="pj-gallery">
+      <div class="pf-sec-head">
+        <span class="pf-sec-dot"></span>
+        <h2>화면과 자료</h2>
+      </div>
+      <div class="pj-gallery-grid">
+        {% for g in page.gallery %}
+        <figure>
+          <a href="{{ g.src | relative_url }}" target="_blank" rel="noopener">
+            <img src="{{ g.src | relative_url }}" alt="{{ g.caption }}" loading="lazy">
+          </a>
+          <figcaption>{{ g.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <nav class="pj-pager" aria-label="다른 프로젝트">
+      {% if prev_idx >= 0 %}
+        {% assign prev = sorted[prev_idx] %}
+        <a class="pj-pager-item" href="{{ prev.url | relative_url }}">
+          <span class="pj-pager-dir">&larr; 이전 프로젝트</span>
+          <strong>{{ prev.title }}</strong>
+        </a>
+      {% else %}<span></span>{% endif %}
+      {% if next_idx < sorted.size %}
+        {% assign next = sorted[next_idx] %}
+        <a class="pj-pager-item is-next" href="{{ next.url | relative_url }}">
+          <span class="pj-pager-dir">다음 프로젝트 &rarr;</span>
+          <strong>{{ next.title }}</strong>
+        </a>
+      {% endif %}
+    </nav>
+  </div>
+</div>
+
+<script>
+(function () {
+  var prose = document.querySelector('.pf-prose');
+  var page = document.querySelector('.pf-page');
+  if (!prose) return;
+
+  // 본문 표를 감싸서 좁은 화면에서는 가로로 스크롤되게 한다
+  prose.querySelectorAll('table').forEach(function (t) {
+    var w = document.createElement('div');
+    w.className = 'pf-table';
+    t.parentNode.insertBefore(w, t);
+    w.appendChild(t);
+  });
+
+  // 첫 섹션(어떤 서비스인가요)만 보이고, 나머지는 '전체 내용 보기'로 펼친다
+  var heads = prose.querySelectorAll(':scope > h2');
+  if (heads.length < 2) return;
+
+  var rest = document.createElement('div');
+  rest.className = 'pj-rest';
+  rest.id = 'projectRest';
+  var node = heads[1];
+  while (node) { var next = node.nextSibling; rest.appendChild(node); node = next; }
+  prose.appendChild(rest);
+
+  var more = document.createElement('div');
+  more.className = 'pj-more';
+  more.innerHTML = '<button type="button" class="pj-more-btn" aria-controls="projectRest" aria-expanded="false"></button>';
+  prose.appendChild(more);
+
+  var btn = more.querySelector('.pj-more-btn');
+  function setOpen(open) {
+    page.classList.toggle('is-collapsed', !open);
+    rest.setAttribute('aria-hidden', open ? 'false' : 'true');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.innerHTML = open ? '접기 <span aria-hidden="true">&uarr;</span>' : '전체 내용 보기 <span aria-hidden="true">&darr;</span>';
+  }
+  btn.addEventListener('click', function () {
+    var open = page.classList.contains('is-collapsed');
+    setOpen(open);
+    if (!open) prose.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // 주소에 섹션 링크(#...)가 붙어 오면 펼친 상태로 연다
+  var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  setOpen(!!(target && rest.contains(target)));
+  if (target && rest.contains(target)) target.scrollIntoView();
+})();
+</script>

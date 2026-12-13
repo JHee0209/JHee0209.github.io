@@ -1,0 +1,443 @@
+---
+layout: default
+---
+
+<style>
+.post-container { max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+.post-header {
+  margin-bottom: 3rem;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 2rem;
+}
+.post-title {
+  font-size: 2.2rem; font-weight: 700; margin: 0 0 1rem;
+  color: #222; line-height: 1.3;
+}
+.post-meta { display: flex; gap: 1.5rem; font-size: 0.85rem; color: #999; flex-wrap: wrap; }
+.post-meta .category {
+  background: #e8e5ff; color: #4a3aff;
+  padding: 0.25rem 0.7rem; border-radius: 12px; font-weight: 600;
+}
+.post-meta .category.is-trouble {
+  background: #ffecea; color: #d93a2b;
+}
+.post-meta .category.is-concept {
+  background: #e8e5ff; color: #4a3aff;
+}
+.post-meta .category.is-error {
+  background: #d93a2b; color: #fff; font-weight: 700;
+}
+
+/* ===== 본문 ===== */
+.post-content { line-height: 1.9; font-size: 1rem; color: #333; }
+
+.post-content h2 {
+  font-size: 1.6rem; font-weight: 700; color: #222;
+  margin: 3rem 0 1rem;
+  border-left: 3px solid #4a3aff; padding-left: 1rem;
+}
+
+.post-content h3 {
+  font-size: 1.2rem; font-weight: 600; color: #333;
+  margin: 2.2rem 0 0.8rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.post-content h3::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: #4a3aff; flex-shrink: 0;
+}
+
+.post-content h4 {
+  font-size: 1.05rem; font-weight: 600; color: #444;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.post-content p { margin: 0 0 1.3rem; }
+
+/* 강조 — 형광펜 */
+.post-content strong {
+  font-weight: 700; color: #222;
+  background: linear-gradient(transparent 62%, #e8e5ff 62%);
+  padding: 0 0.1rem;
+}
+
+.post-content ul { margin: 1.3rem 0; padding-left: 0; list-style: none; }
+.post-content ul > li {
+  position: relative; padding-left: 1.3rem; margin-bottom: 0.6rem;
+}
+.post-content ul > li::before {
+  content: ""; position: absolute; left: 0.3rem; top: 0.75rem;
+  width: 5px; height: 5px; border-radius: 50%; background: #4a3aff;
+}
+.post-content ol { margin: 1.3rem 0 1.3rem 1.6rem; }
+.post-content ol > li { margin-bottom: 0.6rem; padding-left: 0.3rem; }
+.post-content li > ul, .post-content li > ol { margin: 0.6rem 0 0; }
+
+/* 인라인 코드 */
+.post-content :not(pre) > code {
+  background: #f1eeff; color: #5b4ae0;
+  padding: 0.15em 0.45em; border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em; font-weight: 500;
+}
+
+/* =========================================================
+   코드 블록 (다크)
+   ========================================================= */
+
+.code-block {
+  position: relative; margin: 1.8rem 0;
+  border-radius: 12px; overflow: hidden;
+  background: #1c1b28;
+  box-shadow: 0 10px 30px rgba(40, 32, 90, 0.14);
+}
+
+.code-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.55rem 0.95rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.code-bar-left {
+  display: flex; align-items: center; gap: 0.7rem;
+}
+
+.code-dots { display: flex; gap: 0.4rem; }
+.code-dots i {
+  width: 11px; height: 11px; border-radius: 50%; display: block;
+}
+.code-dots i:nth-child(1) { background: #ff5f57; }
+.code-dots i:nth-child(2) { background: #febc2e; }
+.code-dots i:nth-child(3) { background: #28c840; }
+
+.code-lang {
+  font-size: 0.72rem; color: #8a85ad; font-weight: 600; letter-spacing: 0.06em;
+}
+.copy-btn {
+  background: rgba(255, 255, 255, 0.07); color: #b9b4d6;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.7rem; border-radius: 6px;
+  font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.copy-btn:hover { background: #6b5aff; color: #fff; border-color: #6b5aff; }
+.copy-btn.done { background: #6b5aff; color: #fff; border-color: #6b5aff; }
+
+/* Rouge가 감싸는 래퍼들의 배경을 지운다 */
+.post-content .highlighter-rouge,
+.post-content div.highlight,
+.post-content figure.highlight {
+  margin: 0; padding: 0; border: 0;
+  background: transparent; border-radius: 0;
+}
+
+.post-content pre,
+.code-block pre {
+  margin: 0; padding: 1.2rem 1.3rem;
+  background: transparent; border: 0; border-radius: 0;
+  overflow-x: auto;
+  color: #d9d5ee;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco,
+    Consolas, "D2Coding", monospace;
+  font-size: 0.86rem; line-height: 1.85;
+  tab-size: 2;
+}
+
+/* .code-block으로 감싸이기 전(=JS 실행 전)에도 어둡게 */
+.post-content > .highlighter-rouge,
+.post-content > div.highlight,
+.post-content > pre {
+  background: #1c1b28;
+  border-radius: 12px;
+}
+
+.post-content pre code,
+.code-block pre code {
+  background: none; padding: 0; color: inherit;
+  font-family: inherit; font-size: inherit; font-weight: 400;
+  white-space: pre;
+}
+
+.code-block pre::-webkit-scrollbar { height: 8px; }
+.code-block pre::-webkit-scrollbar-thumb {
+  border-radius: 8px; background: rgba(169, 156, 255, 0.28);
+}
+.code-block pre::-webkit-scrollbar-track { background: transparent; }
+
+/* 줄 번호를 쓰는 경우 */
+.post-content .highlight table { margin: 0; border: 0; background: transparent; }
+.post-content .highlight table td { padding: 0; border: 0; }
+.post-content .highlight .gutter,
+.post-content .highlight .lineno {
+  padding-right: 1rem; color: #56537a; user-select: none;
+}
+
+/* ---- 토큰 색 ---- */
+.post-content .highlight .c,
+.post-content .highlight .cm,
+.post-content .highlight .c1,
+.post-content .highlight .cs,
+.post-content .highlight .cd  { color: #6f6b8c; font-style: italic; }
+.post-content .highlight .cp  { color: #8f8ab0; }
+
+.post-content .highlight .k,
+.post-content .highlight .kc,
+.post-content .highlight .kd,
+.post-content .highlight .kn,
+.post-content .highlight .kp,
+.post-content .highlight .kr,
+.post-content .highlight .kt  { color: #a99cff; }
+
+.post-content .highlight .s,
+.post-content .highlight .s1,
+.post-content .highlight .s2,
+.post-content .highlight .sb,
+.post-content .highlight .sc,
+.post-content .highlight .sd,
+.post-content .highlight .se,
+.post-content .highlight .sh,
+.post-content .highlight .si,
+.post-content .highlight .sx,
+.post-content .highlight .sr,
+.post-content .highlight .ss  { color: #8ce0c0; }
+
+.post-content .highlight .m,
+.post-content .highlight .mf,
+.post-content .highlight .mh,
+.post-content .highlight .mi,
+.post-content .highlight .mo,
+.post-content .highlight .il  { color: #ffb782; }
+
+.post-content .highlight .nf,
+.post-content .highlight .fm,
+.post-content .highlight .nb,
+.post-content .highlight .bp  { color: #7cc7ff; }
+
+.post-content .highlight .nc,
+.post-content .highlight .nn,
+.post-content .highlight .ne  { color: #ffd479; }
+
+.post-content .highlight .nv,
+.post-content .highlight .vc,
+.post-content .highlight .vg,
+.post-content .highlight .vi  { color: #e6e2ff; }
+
+.post-content .highlight .no,
+.post-content .highlight .nl  { color: #ffb782; }
+.post-content .highlight .na  { color: #b8e08a; }
+.post-content .highlight .nt  { color: #ff8fa3; }
+
+.post-content .highlight .o,
+.post-content .highlight .ow,
+.post-content .highlight .p   { color: #b9b4d6; }
+
+.post-content .highlight .err { color: #ff8f8f; background: transparent; }
+
+.post-content .highlight .gd  { color: #ff9d9d; background: rgba(255, 90, 90, 0.1); }
+.post-content .highlight .gi  { color: #a8e6a1; background: rgba(90, 220, 120, 0.1); }
+.post-content .highlight .gh  { color: #a99cff; font-weight: 600; }
+.post-content .highlight .gu  { color: #8f8ab0; }
+.post-content .highlight .gs  { font-weight: 600; }
+.post-content .highlight .ge  { font-style: italic; }
+
+/* ===== Mermaid 다이어그램 ===== */
+.mermaid {
+  margin: 2rem 0; padding: 1.8rem 1rem;
+  background: #fafaff; border: 1px solid #ececf8; border-radius: 8px;
+  text-align: center; overflow-x: auto;
+}
+.mermaid svg { max-width: 100%; height: auto; }
+
+/* ===== 인용문 ===== */
+.post-content blockquote {
+  border-left: 3px solid #4a3aff; background: #f8f8ff;
+  margin: 1.8rem 0; padding: 1rem 1.3rem; border-radius: 0 6px 6px 0;
+  color: #555;
+}
+.post-content blockquote p:last-child { margin-bottom: 0; }
+
+.post-content a {
+  color: #4a3aff; text-decoration: none;
+  border-bottom: 1px solid rgba(74,58,255,0.35); transition: border-color 0.2s;
+}
+.post-content a:hover { border-bottom-color: #4a3aff; }
+
+/* 코드 블록 안의 링크에는 밑줄을 붙이지 않는다 */
+.code-block a, .post-content pre a { border-bottom: 0; color: inherit; }
+
+.post-content img { max-width: 100%; height: auto; margin: 1.8rem 0; border-radius: 6px; }
+
+.post-content table {
+  width: 100%; border-collapse: collapse;
+  margin: 1.8rem 0; font-size: 0.93rem;
+}
+.post-content th, .post-content td {
+  padding: 0.75rem 1rem; border-bottom: 1px solid #eee; text-align: left;
+}
+.post-content th { background: #fafafa; font-weight: 700; border-bottom: 2px solid #e5e5e5; }
+.post-content tbody tr:hover { background: #fcfcff; }
+
+/* 구분선 */
+.post-content hr {
+  border: none; height: 1px;
+  background: linear-gradient(to right, transparent, #ddd, transparent);
+  margin: 3rem 0;
+}
+
+/* ===== 태그 ===== */
+.post-tags {
+  margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #e5e5e5;
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+}
+.post-tag {
+  padding: 0.4rem 1rem; background: #f0eeff; color: #4a3aff;
+  border-radius: 999px; font-size: 0.85rem; text-decoration: none;
+  transition: all 0.2s;
+}
+.post-tag:hover { background: #4a3aff; color: #fff; }
+
+@media (max-width: 600px) {
+  .post-title { font-size: 1.6rem; }
+  .post-content h2 { font-size: 1.3rem; }
+  .post-content h3 { font-size: 1.1rem; }
+  .code-block pre, .post-content pre { padding: 1rem; font-size: 0.79rem; }
+  .mermaid { padding: 1.2rem 0.5rem; }
+}
+</style>
+
+<div class="post-container">
+  <div class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <div class="post-meta">
+      <span>by {{ page.author | default: site.author.name }}</span>
+      <span>{{ page.date | date: "%Y년 %m월 %d일" }}</span>
+      {% if page.categories.size > 0 %}
+      {% assign cat = page.categories.first %}
+      {% if cat == '트러블슈팅' %}
+      <span class="category is-trouble">{{ cat }}</span>
+      {% elsif cat == '개념' %}
+      <span class="category is-concept">{{ cat }}</span>
+      {% else %}
+      <span class="category is-error">카테고리 오류: {{ cat }}</span>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  {% if page.tags.size > 0 %}
+  <div class="post-tags">
+    {% for tag in page.tags %}
+      <a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}" class="post-tag">{{ tag }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+// mermaid 코드 블록을 <div class="mermaid">로 변환
+document.querySelectorAll('.post-content pre > code').forEach(function (code) {
+  var isMermaid =
+    code.classList.contains('language-mermaid') ||
+    code.classList.contains('mermaid');
+
+  if (!isMermaid) return;
+
+  var div = document.createElement('div');
+  div.className = 'mermaid';
+  div.textContent = code.textContent;
+
+  // Rouge 래퍼(.highlighter-rouge)까지 통째로 교체
+  var target = code.closest('.highlighter-rouge') || code.parentNode;
+  target.replaceWith(div);
+});
+
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'default',
+  curve: 'basis',
+  themeVariables: {
+    primaryColor: '#f5f0ff',
+    primaryTextColor: '#333',
+    primaryBorderColor: '#b499ff',
+    lineColor: '#d4c5ff',
+    secondTextColor: '#555',
+    tertiaryColor: '#fff9f5',
+    tertiaryTextColor: '#333',
+    tertiaryBorderColor: '#f0c8d8',
+    fontSize: '14px',
+    fontFamily: 'inherit',
+    boxMargin: '8px',
+    nodeSpacing: '50px',
+    rankSpacing: '60px',
+    noteBkgColor: '#fffbf0',
+    noteBorderColor: '#f0b8b8'
+  }
+});
+</script>
+
+<script>
+// 코드 복사 버튼 (mermaid 블록은 제외)
+document.querySelectorAll('.post-content pre').forEach(function (pre) {
+  if (pre.closest('.mermaid') || pre.closest('.code-block')) return;
+
+  var code = pre.querySelector('code');
+  var lang = '';
+  if (code) {
+    var m = code.className.match(/language-([\w+#-]+)/);
+    if (m) lang = m[1].toUpperCase();
+  }
+  if (lang === 'MERMAID') return;
+
+  // Rouge 래퍼가 있으면 그것까지 감싼다
+  var target = pre.closest('.highlighter-rouge') || pre;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'code-block';
+
+  var bar = document.createElement('div');
+  bar.className = 'code-bar';
+  bar.innerHTML =
+    '<span class="code-bar-left">' +
+      '<span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '<span class="code-lang">' + lang + '</span>' +
+    '</span>' +
+    '<button class="copy-btn" type="button">복사</button>';
+
+  target.parentNode.insertBefore(wrap, target);
+  wrap.appendChild(bar);
+  wrap.appendChild(target);
+
+  bar.querySelector('.copy-btn').addEventListener('click', function () {
+    var btn = this;
+    var text = code ? code.innerText : pre.innerText;
+
+    function done() {
+      btn.textContent = '복사됨';
+      btn.classList.add('done');
+      setTimeout(function () {
+        btn.textContent = '복사';
+        btn.classList.remove('done');
+      }, 1500);
+    }
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+});
+</script>

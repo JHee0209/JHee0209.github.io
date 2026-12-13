@@ -1,0 +1,23 @@
+{% assign p = include.project %}
+<a class="pc-card" href="{{ p.url | relative_url }}" style="--accent: {{ p.accent | default: '#4a3aff' }}; --tint: {{ p.tint | default: '#f1eeff' }};">
+  <div class="pc-thumb">
+    <img src="{{ p.thumbnail | relative_url }}" alt="{{ p.title }} 대표 이미지" loading="lazy">
+    {% unless include.hide_num %}<span class="pc-num">{{ include.num | default: p.order | prepend: '0' | slice: -2, 2 }}</span>{% endunless %}
+  </div>
+  <div class="pc-body">
+    <p class="pc-period"><span class="pc-type">{% if p.type == 'personal' %}개인{% else %}팀{% endif %}</span>{{ p.period }}{% if p.team %} · {{ p.team }}{% endif %}</p>
+    <h3 class="pc-title">{{ p.title }}</h3>
+    <p class="pc-summary">{{ p.summary }}</p>
+    <p class="pc-role"><span>내 역할</span>{{ p.role }}</p>
+    {% if include.detailed and p.highlights %}
+    <ul class="pc-highlights">
+      {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <div class="pc-stack">
+      {% for s in p.stack limit: 5 %}<span>{{ s }}</span>{% endfor %}
+      {% if p.stack.size > 5 %}<span class="is-rest">+{{ p.stack.size | minus: 5 }}</span>{% endif %}
+    </div>
+    <span class="pc-more">자세히 보기 &rarr;</span>
+  </div>
+</a>

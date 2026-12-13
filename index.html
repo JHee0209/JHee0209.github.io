@@ -1,0 +1,183 @@
+---
+layout: default
+title: Home
+summary: 측정으로 고르고, 실패까지 검증하고, 팀이 다시 쓸 수 있게 남기는 개발자 정주희의 포트폴리오와 기술 블로그
+---
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+
+{% assign projects = site.projects | sort: "start" %}
+{% assign recent = projects | reverse %}
+
+<div class="pf-page hm-page">
+  <div class="hm-bg" aria-hidden="true"></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hx pf-wrap">
+
+    <!-- 왼쪽: 소개 -->
+    <div class="hx-text pf-rise d1">
+      <p class="hx-label"><span class="hx-live" aria-hidden="true"></span>정주희 · Developer</p>
+      <h1 class="hx-title">
+        측정으로 고르고,<br>
+        실패까지 검증하는<br>
+        <span class="hx-type-line"><span class="hx-type" id="heroType" data-words='["개발자", "팀원", "정주희입니다"]'>개발자</span><span class="hx-caret" aria-hidden="true"></span></span>
+      </h1>
+      <p class="hx-sub">
+        백엔드와 프론트엔드를 오가며<br class="pf-br">
+        여러 영역을 직접 맡아 보고 있습니다.
+      </p>
+      <div class="hm-cta">
+        <a class="pf-btn is-primary" href="#projects">프로젝트 보기</a>
+        <a class="pf-btn" href="{{ '/blog/' | relative_url }}">기술 블로그</a>
+        <a class="pf-btn is-icon" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" aria-label="GitHub">
+          {% include icon-github.html %}
+        </a>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 타자 치는 터미널 -->
+    <div class="hx-term pf-rise d2">
+      <div class="hx-term-inner">
+      <div class="hx-term-bar">
+        <span class="hx-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="hx-term-title">zoohi@portfolio: ~</span>
+        <button type="button" class="hx-replay" id="termReplay" aria-label="다시 재생">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+      </div>
+      <!-- 스크립트가 없으면 이 완성본이 그대로 보인다 -->
+      <div class="hx-term-body" id="term">
+        <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cmd">whoami</span></div>
+        <div class="t-out">정주희 — Developer</div>
+        <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cmd">cat profile.txt</span></div>
+        <div class="t-out"><span class="t-key">mbti</span> ISFP</div>
+        <div class="t-out"><span class="t-key">email</span> <a href="mailto:dodyo0293@gmail.com">dodyo0293@gmail.com</a></div>
+        <div class="t-out"><span class="t-key">insta</span> <a href="https://www.instagram.com/zoohi.020/" target="_blank" rel="noopener">@zoohi.020</a></div>
+        <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cmd">ls projects/</span></div>
+        <div class="t-out t-ls">{% for p in projects %}<a href="{{ p.url | relative_url }}">{{ p.title | downcase }}/</a>{% endfor %}</div>
+        <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cursor"></span></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pf-wrap">
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="hm-sec" id="projects">
+      <div class="pf-sec-head">
+        <span class="pf-sec-dot"></span>
+        <h2>최근 프로젝트</h2>
+        <p class="pf-sec-sub">맡은 역할과 직접 풀어낸 문제를 중심으로 정리했습니다.</p>
+        <a class="pf-sec-more" href="{{ '/projects/' | relative_url }}">전체 보기 &rarr;</a>
+      </div>
+      <div class="pc-grid">
+        {% for p in recent limit: 3 %}
+          {% include project-card.html project=p hide_num=true %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ============ RECENT POSTS ============ -->
+    <section class="hm-sec">
+      <div class="pf-sec-head">
+        <span class="pf-sec-dot"></span>
+        <h2>최근 글</h2>
+        <p class="pf-sec-sub">배운 개념과 막혔던 문제를 기록합니다.</p>
+        <a class="pf-sec-more" href="{{ '/blog/' | relative_url }}">Tech Blog 가기 &rarr;</a>
+      </div>
+      <div class="rp2-grid">
+        {% for post in site.posts limit: 3 %}
+        {% assign cat = post.categories.first %}
+        <a class="pf-card rp2-card" href="{{ post.url | relative_url }}">
+          {% if cat %}<span class="rp2-cat{% if cat == '트러블슈팅' %} is-trouble{% endif %}">{{ cat }}</span>{% endif %}
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.content | strip_html | strip_newlines | truncate: 80 }}</p>
+          <span class="rp2-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- 1. 역할 문구: 타이핑 → 지우기 반복 ---- */
+  var typeEl = document.getElementById('heroType');
+  if (typeEl && !reduce) {
+    var words = JSON.parse(typeEl.getAttribute('data-words'));
+    var w = 0, i = words[0].length, deleting = false;
+    (function tick() {
+      var word = words[w];
+      typeEl.textContent = word.slice(0, i);
+      var wait = deleting ? 45 : 85;
+      if (!deleting && i === word.length) { deleting = true; wait = 1800; }
+      else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; wait = 350; }
+      i += deleting ? -1 : 1;
+      if (deleting && i < 0) i = 0;
+      setTimeout(tick, wait);
+    })();
+  }
+
+  /* ---- 2. 터미널: 명령어를 한 글자씩 치고 결과를 출력 ---- */
+  var term = document.getElementById('term');
+  var replay = document.getElementById('termReplay');
+  if (!term || reduce) { if (replay) replay.hidden = true; return; }
+
+  // 다 쳤을 때의 높이를 미리 잡아 두어 아래 내용이 밀리지 않게 한다
+  term.style.minHeight = term.offsetHeight + 'px';
+  var lines = Array.prototype.slice.call(term.children).map(function (el) { return el.cloneNode(true); });
+  var timer = null;
+
+  function sleep(ms, next) { timer = setTimeout(next, ms); }
+
+  function play() {
+    clearTimeout(timer);
+    term.innerHTML = '';
+    var idx = 0;
+
+    (function nextLine() {
+      if (idx >= lines.length) return;
+      var src = lines[idx++];
+      var el = src.cloneNode(true);
+      var cmd = el.querySelector('.t-cmd');
+
+      if (el.classList.contains('t-line') && cmd) {
+        // 프롬프트를 먼저 보여 주고 명령어를 타이핑
+        var text = cmd.textContent;
+        cmd.textContent = '';
+        var cursor = document.createElement('span');
+        cursor.className = 't-cursor';
+        el.appendChild(cursor);
+        term.appendChild(el);
+        var c = 0;
+        sleep(380, function type() {
+          cmd.textContent = text.slice(0, ++c);
+          if (c < text.length) { sleep(38 + Math.random() * 55, type); }
+          else { sleep(260, function () { el.removeChild(cursor); nextLine(); }); }
+        });
+      } else {
+        el.classList.add('t-in');
+        term.appendChild(el);
+        sleep(el.classList.contains('t-out') ? 140 : 0, nextLine);
+      }
+    })();
+  }
+
+  // 화면에 보일 때 한 번 재생
+  if ('IntersectionObserver' in window) {
+    var started = false;
+    new IntersectionObserver(function (entries, obs) {
+      if (entries[0].isIntersecting && !started) { started = true; obs.disconnect(); play(); }
+    }, { threshold: 0.3 }).observe(term);
+  } else {
+    play();
+  }
+
+  if (replay) replay.addEventListener('click', play);
+})();
+</script>

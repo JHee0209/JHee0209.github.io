@@ -1,0 +1,14 @@
+# About 페이지 Skills 섹션. 프로젝트에서 내가 직접 맡아 쓴 기술만 적는다.
+# from: 어느 프로젝트에서 썼는지 (짧게)
+- group: Backend
+  items: [Java, Spring Boot, JPA · JDBC, Next.js Route Handler, Web Push]
+  from: LOCORI · Washed
+- group: Frontend
+  items: [React, TypeScript, Zustand]
+  from: GRAVIT
+- group: Database
+  items: [MySQL, PostgreSQL]
+  from: LOCORI · Washed
+- group: Test · Tools
+  items: [JUnit, Testcontainers, Git · GitHub, Claude Code]
+  from: 전체 프로젝트

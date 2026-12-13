@@ -122,11 +122,10 @@ function search(query) {
   results.hidden = hits.length === 0;
 
   results.innerHTML = hits.map(function (p) {
-    var trouble = p.cat === '트러블슈팅' ? '<span class="bl-trouble">트러블슈팅</span>' : '';
     var tag = p.area ? '<span class="bl-tag" style="--c:' + p.color + '">' + esc(p.area) + '</span>' : '';
     return '<li class="bl-item"><a class="bl-link" href="' + p.url + '">' +
       '<time class="bl-date">' + esc(p.date) + '</time>' +
-      '<span class="bl-main"><span class="bl-title">' + mark(p.title, q) + trouble + '</span>' +
+      '<span class="bl-main"><span class="bl-title">' + mark(p.title, q) + '</span>' +
       '<span class="bl-excerpt">' + esc(p.excerpt) + '</span></span></a>' + tag + '</li>';
   }).join('');
 }

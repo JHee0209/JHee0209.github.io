@@ -21,7 +21,9 @@
 .bl-stats div { padding: 0 1.5rem; border-left: 1px solid #eeecf5; text-align: center; }
 .bl-stats div:first-child { border-left: 0; }
 .bl-stats dt { color: var(--pf-muted); font-size: 0.76rem; font-weight: 600; }
+.bl-stats div { min-width: 8.5rem; }
 .bl-stats dd { margin: 0.15rem 0 0; color: var(--pf-ink); font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.bl-stats dd b { font-weight: 800; }
 .bl-stats dd span { margin-left: 0.15rem; color: var(--pf-muted); font-size: 0.82rem; font-weight: 600; }
 
 /* ---- 배운 영역 ---- */
@@ -203,9 +205,7 @@
 .bl-page:disabled { opacity: 0.35; cursor: default; }
 
 @media (max-width: 760px) {
-  .bl-stats { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 0.8rem; }
-  .bl-stats div { padding: 0 0.8rem; }
-  .bl-stats div:nth-child(3) { border-left: 0; }
+  .bl-stats div { min-width: 0; padding: 0 1.2rem; }
   .bl-area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
   .bl-area { padding: 0.8rem 0.85rem 0.75rem; }
   .bl-area-desc { display: none; }

@@ -54,7 +54,7 @@ summary: 측정으로 고르고, 실패까지 검증하고, 팀이 다시 쓸 �
         <div class="t-out"><span class="t-key">email</span> <a href="mailto:dodyo0293@gmail.com">dodyo0293@gmail.com</a></div>
         <div class="t-out"><span class="t-key">insta</span> <a href="https://www.instagram.com/zoohi.020/" target="_blank" rel="noopener">@zoohi.020</a></div>
         <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cmd">ls projects/</span></div>
-        <div class="t-out t-ls">{% for p in projects %}<a href="{{ p.url | relative_url }}">{{ p.title | downcase }}/</a>{% endfor %}</div>
+        <div class="t-out t-ls">{% for p in projects %}<a href="{{ p.url | relative_url }}">{{ p.url | remove: "/projects/" | remove: "/" }}/</a>{% endfor %}</div>
         <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cursor"></span></div>
       </div>
       </div>

@@ -218,7 +218,9 @@
   letter-spacing: -0.045em;
   line-height: 1.22;
 }
-.hx-type-line { display: inline-flex; align-items: center; min-height: 1.22em; }
+/* 글자가 지워져도 줄 높이가 그대로 남아 아래 내용이 흔들리지 않게 한다 */
+.hx-type-line { display: block; height: 1.22em; white-space: nowrap; }
+.hx-type-line .hx-caret { vertical-align: -0.08em; }
 .hx-sub {
   margin: 1.3rem 0 0;
   color: #5c5970;
@@ -228,6 +230,7 @@
 
 .hx-text { position: relative; z-index: 2; }
 .hx-type {
+  display: inline;
   background: linear-gradient(90deg, #4a3aff, #9b6cff);
   -webkit-background-clip: text;
   background-clip: text;
@@ -433,7 +436,6 @@
 }
 .rp2-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(60, 48, 150, 0.13); }
 .rp2-cat {
-  align-self: flex-start;
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
   background: #e8e5ff;
@@ -442,6 +444,15 @@
   font-weight: 700;
 }
 .rp2-cat.is-trouble { background: #ffecea; color: #d93a2b; }
+.rp2-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.rp2-area {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 12%, #fff);
+  color: color-mix(in srgb, var(--c) 78%, #000);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
 .rp2-card h3 { margin: 0.75rem 0 0; color: var(--pf-ink); font-size: 1.02rem; font-weight: 700; line-height: 1.45; }
 .rp2-card p { margin: 0.5rem 0 0; color: var(--pf-muted); font-size: 0.84rem; line-height: 1.65; }
 .rp2-date { margin-top: auto; padding-top: 0.9rem; color: #a3a0b5; font-size: 0.76rem; }

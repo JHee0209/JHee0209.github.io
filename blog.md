@@ -1,8 +1,6 @@
 ---
-layout: home
-title: 기록으로 쌓는 개발 공부
-lead: 다시 찾아볼 수 있게 남기는 것.
+layout: blog
+title: Tech Blog
 permalink: /blog/
+summary: 헷갈렸던 개념, 막혔던 문제, 해결 방법을 영역별로 정리한 정주희의 기술 블로그
 ---
-
-헷갈렸던 개념, 막혔던 문제, 해결 방법을 차곡차곡 정리해 나갑니다.

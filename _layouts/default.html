@@ -213,76 +213,46 @@
       color: #4a3aff;
     }
 
-    .search-header {
-      color: #1a1a2e;
-      font-size: 0.95rem;
+    .search-cols {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+    }
+
+    .search-col-title {
+      margin: 0 0 0.6rem;
+      color: #9a9aa8;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
-      margin-bottom: 1.1rem;
+      letter-spacing: 0.06em;
+    }
+
+    .search-list { list-style: none; margin: 0; padding: 0; }
+    .search-cols[hidden], .search-list[hidden] { display: none; }
+
+    .search-list a {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-    }
-
-    /* 드롭다운 전용 More 버튼 (button으로 변경하여 페이지 이동 방지) */
-    .dropdown-more-btn {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #4a3aff;
-      background: rgba(74, 58, 255, 0.08);
-      border: none;
-      border-radius: 999px;
-      padding: 0.35rem 0.85rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .dropdown-more-btn:hover {
-      background: #4a3aff;
-      color: #fff;
-    }
-
-    /* 태그 박스 기본 2줄 높이 제한 */
-    .search-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      max-height: 84px; /* 2줄 높이 */
-      overflow: hidden;
-      transition: max-height 0.4s ease-in-out;
-    }
-
-    /* More 클릭 시 높이 해제 */
-    .search-tags.is-expanded {
-      max-height: 800px;
-    }
-
-    .search-tag-pill {
-      padding: 0.45rem 1rem;
-      border: 1px solid rgba(74, 58, 255, 0.18);
-      background: rgba(74, 58, 255, 0.05);
-      border-radius: 999px;
-      color: #4a3aff;
-      font-size: 0.875rem;
-      font-weight: 500;
+      gap: 0.7rem;
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      color: #222;
       text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease,
-                  transform 0.18s ease, box-shadow 0.18s ease;
+      transition: background 0.15s;
     }
 
-    .search-tag-pill:hover,
-    .search-tag-pill:focus-visible {
-      background: #4a3aff;
-      border-color: #4a3aff;
-      color: #fff;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(74, 58, 255, 0.25);
-    }
+    .search-list a:hover,
+    .search-list a.is-focus { background: #f4f3fb; }
 
-    .search-tag-pill.hidden {
-      display: none;
-    }
+    .search-list .s-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, #4a3aff); }
+    .search-list .s-title { flex: 1; min-width: 0; font-size: 0.92rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .search-list .s-meta { flex: none; color: #9a9aa8; font-size: 0.75rem; }
+    .search-list mark { background: #e8e5ff; color: #4a3aff; border-radius: 3px; padding: 0 1px; }
+
+    .search-hint { margin-top: 1rem; color: #9a9aa8; font-size: 0.78rem; }
+    .search-hint kbd { padding: 0.05rem 0.35rem; border: 1px solid #e6e6ef; border-radius: 4px; background: #f6f6f9; font-family: inherit; font-size: 0.72rem; }
+
+    @media (max-width: 700px) { .search-cols { grid-template-columns: 1fr; gap: 1.2rem; } }
 
     .search-empty {
       display: none;
@@ -347,7 +317,7 @@
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
         </svg>
-        <input type="text" id="searchInput" placeholder="관심 있는 태그와 키워드를 검색하세요." aria-label="태그 검색">
+        <input type="text" id="searchInput" placeholder="글 제목이나 프로젝트를 검색하세요." aria-label="사이트 검색">
         <button class="close-btn" id="closeBtn" aria-label="검색 닫기">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                stroke-linecap="round" aria-hidden="true">
@@ -357,21 +327,32 @@
         </button>
       </div>
 
-      <div class="search-header">
-        <span>Tags</span>
-        <!-- 버튼 타입으로 명확히 지정 -->
-        <button type="button" class="dropdown-more-btn" id="dropdownMoreTagsBtn">More →</button>
+      <!-- 입력 전: 최근 글 · 프로젝트 바로가기 -->
+      <div class="search-cols" id="searchDefault">
+        <div>
+          <p class="search-col-title">최근 글</p>
+          <ul class="search-list">
+            {% for post in site.posts limit: 4 %}
+            {% assign a = site.data.blog_areas | where: "id", post.area | first %}
+            <li><a href="{{ post.url | relative_url }}" style="--c: {{ a.color | default: '#4a3aff' }};"><span class="s-dot"></span><span class="s-title">{{ post.title }}</span><span class="s-meta">{{ a.name }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <p class="search-col-title">프로젝트</p>
+          <ul class="search-list">
+            {% assign search_projects = site.projects | sort: "start" | reverse %}
+            {% for p in search_projects %}
+            <li><a href="{{ p.url | relative_url }}" style="--c: {{ p.accent | default: '#4a3aff' }};"><span class="s-dot"></span><span class="s-title">{{ p.title }}</span><span class="s-meta">{% if p.type == 'personal' %}개인{% else %}팀{% endif %}</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
       </div>
 
-      <!-- 태그 박스 -->
-      <div class="search-tags" id="searchTags">
-        {% assign sorted_tags = site.tags | sort %}
-        {% for tag in sorted_tags %}
-          <a href="{{ '/tags/' | relative_url }}#{{ tag[0] | slugify }}" class="search-tag-pill" data-tag="{{ tag[0] | downcase }}">{{ tag[0] }}</a>
-        {% endfor %}
-      </div>
-
-      <p class="search-empty" id="searchEmpty">일치하는 태그가 없습니다.</p>
+      <!-- 입력 중: 실시간 검색 결과 -->
+      <ul class="search-list" id="searchResults" hidden></ul>
+      <p class="search-empty" id="searchEmpty">찾는 글이나 프로젝트가 없어요.</p>
+      <p class="search-hint"><kbd>Enter</kbd> 를 누르면 글 내용까지 검색해요.</p>
     </div>
   </div>
 </div>
@@ -385,26 +366,43 @@
   var dropdown = document.getElementById('searchDropdown');
   var input = document.getElementById('searchInput');
   var empty = document.getElementById('searchEmpty');
-  var pills = Array.prototype.slice.call(document.querySelectorAll('.search-tag-pill'));
   var label = document.getElementById('searchBtnLabel');
+  var defaults = document.getElementById('searchDefault');
+  var results = document.getElementById('searchResults');
   var searchUrl = "{{ '/search/' | relative_url }}";
 
-  var dropdownMoreBtn = document.getElementById('dropdownMoreTagsBtn');
-  var searchTagsBox = document.getElementById('searchTags');
+  // 검색 대상: 글 제목 · 영역 · 태그, 프로젝트 이름 · 요약
+  var ITEMS = [
+    {% for post in site.posts %}{% assign a = site.data.blog_areas | where: "id", post.area | first %}{ t: {{ post.title | jsonify }}, u: {{ post.url | relative_url | jsonify }}, m: {{ a.name | default: "글" | jsonify }}, c: {{ a.color | default: "#4a3aff" | jsonify }}, k: {{ post.tags | join: " " | append: " " | append: a.name | downcase | jsonify }} },
+    {% endfor %}{% for p in site.projects %}{ t: {{ p.title | jsonify }}, u: {{ p.url | relative_url | jsonify }}, m: "프로젝트", c: {{ p.accent | default: "#4a3aff" | jsonify }}, k: {{ p.summary | append: " " | append: p.role | downcase | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
 
-  /* More → 버튼 클릭 시 슬라이드 토글 (페이지 이동 차단) */
-  if (dropdownMoreBtn && searchTagsBox) {
-    dropdownMoreBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation(); // 이벤트 전파 차단
-      if (searchTagsBox.classList.contains('is-expanded')) {
-        searchTagsBox.classList.remove('is-expanded');
-        dropdownMoreBtn.textContent = 'More →';
-      } else {
-        searchTagsBox.classList.add('is-expanded');
-        dropdownMoreBtn.textContent = 'Fold ↑';
-      }
-    });
+  function esc(s) { return s.replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+  function highlight(text, q) {
+    var i = text.toLowerCase().indexOf(q);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  }
+
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    if (!q) {
+      defaults.hidden = false;
+      results.hidden = true;
+      empty.classList.remove('show');
+      return;
+    }
+    var hits = ITEMS.filter(function (it) {
+      return it.t.toLowerCase().indexOf(q) !== -1 || it.k.indexOf(q) !== -1;
+    }).slice(0, 8);
+    results.innerHTML = hits.map(function (it) {
+      return '<li><a href="' + it.u + '" style="--c:' + it.c + '"><span class="s-dot"></span><span class="s-title">' +
+        highlight(it.t, q) + '</span><span class="s-meta">' + esc(it.m) + '</span></a></li>';
+    }).join('');
+    defaults.hidden = true;
+    results.hidden = hits.length === 0;
+    empty.classList.toggle('show', hits.length === 0);
   }
 
   function open() {
@@ -420,8 +418,6 @@
     searchBtn.classList.remove('is-open');
     searchBtn.setAttribute('aria-expanded', 'false');
     label.textContent = 'Search';
-    if (searchTagsBox) searchTagsBox.classList.remove('is-expanded');
-    if (dropdownMoreBtn) dropdownMoreBtn.textContent = 'More →';
   }
 
   function submit() {
@@ -430,30 +426,15 @@
     window.location.href = searchUrl + '?q=' + encodeURIComponent(query);
   }
 
-  function filter() {
-    var q = input.value.trim().toLowerCase();
-    var shown = 0;
-    pills.forEach(function (pill) {
-      var match = !q || pill.dataset.tag.indexOf(q) !== -1;
-      pill.classList.toggle('hidden', !match);
-      if (match) shown++;
-    });
-    empty.classList.toggle('show', shown === 0);
-  }
-
   searchBtn.addEventListener('click', function () {
     dropdown.classList.contains('open') ? close() : open();
   });
-
   closeBtn.addEventListener('click', close);
-
-  input.addEventListener('input', filter);
-
+  input.addEventListener('input', render);
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') submit();
     if (e.key === 'Escape') { close(); searchBtn.focus(); }
   });
-
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.nav-wrap')) close();
   });

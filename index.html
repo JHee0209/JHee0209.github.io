@@ -20,7 +20,7 @@ summary: 측정으로 고르고, 실패까지 검증하고, 팀이 다시 쓸 �
       <h1 class="hx-title">
         측정으로 고르고,<br>
         실패까지 검증하는<br>
-        <span class="hx-type-line"><span class="hx-type" id="heroType" data-words='["개발자", "팀원", "정주희입니다"]'>개발자</span><span class="hx-caret" aria-hidden="true"></span></span>
+        <span class="hx-type-line"><span class="hx-type" id="heroType" data-words='["개발자이자 팀원", "정주희입니다"]'>개발자이자 팀원</span><span class="hx-caret" aria-hidden="true"></span></span>
       </h1>
       <p class="hx-sub">
         백엔드와 프론트엔드를 오가며<br class="pf-br">
@@ -89,10 +89,14 @@ summary: 측정으로 고르고, 실패까지 검증하고, 팀이 다시 쓸 �
       <div class="rp2-grid">
         {% for post in site.posts limit: 3 %}
         {% assign cat = post.categories.first %}
+        {% assign area = site.data.blog_areas | where: "id", post.area | first %}
         <a class="pf-card rp2-card" href="{{ post.url | relative_url }}">
-          {% if cat %}<span class="rp2-cat{% if cat == '트러블슈팅' %} is-trouble{% endif %}">{{ cat }}</span>{% endif %}
+          <span class="rp2-tags">
+            {% if area %}<span class="rp2-area" style="--c: {{ area.color }};">{{ area.name }}</span>{% endif %}
+            {% if cat == '트러블슈팅' %}<span class="rp2-cat is-trouble">트러블슈팅</span>{% endif %}
+          </span>
           <h3>{{ post.title }}</h3>
-          <p>{{ post.content | strip_html | strip_newlines | truncate: 80 }}</p>
+          <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 80 }}</p>
           <span class="rp2-date">{{ post.date | date: "%Y.%m.%d" }}</span>
         </a>
         {% endfor %}

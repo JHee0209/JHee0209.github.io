@@ -78,12 +78,13 @@ summary: 깊이 고민하고, 함께 완성해 나가는 개발자 정주희의 
       </div>
     </section>
 
-    <!-- ============ RECENT POSTS ============ -->
+    <!-- ============ RECENT POSTS (글이 있을 때만) ============ -->
+    {% if site.posts.size > 0 %}
     <section class="hm-sec">
       <div class="pf-sec-head">
         <span class="pf-sec-dot"></span>
         <h2>최근 글</h2>
-        <p class="pf-sec-sub">배운 개념과 막혔던 문제를 기록합니다.</p>
+        <p class="pf-sec-sub">프로젝트에서 고민한 문제와 해결 과정을 기록합니다.</p>
         <a class="pf-sec-more" href="{{ '/blog/' | relative_url }}">Tech Blog 가기 &rarr;</a>
       </div>
       <div class="rp2-grid">
@@ -100,6 +101,7 @@ summary: 깊이 고민하고, 함께 완성해 나가는 개발자 정주희의 
         {% endfor %}
       </div>
     </section>
+    {% endif %}
 
   </div>
 </div>

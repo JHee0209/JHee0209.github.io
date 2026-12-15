@@ -1,11 +1,8 @@
 title: zoohi's portfolio
-description: 정주희의 포트폴리오와 개발 학습 기록
+description: 정주희의 포트폴리오와 기술 블로그
 remote_theme: mmistakes/jekyll-theme-basically-basic@1.4.5
 baseurl: ""
 url: "https://jhee0209.github.io"
-
-bootcamp_start: 2026-08-24   # 주차 계산 기준 (그 주 월요일)
-blog_start: 2026-08-26       # 실제 시작일, 일수 계산용
 
 github_username: JHee0209
 author:

@@ -8,10 +8,10 @@ GitHub Pages가 Jekyll로 자동 빌드합니다. `main`에 push하면 1~2분 �
 
 | 주소 | 내용 | 파일 |
 |---|---|---|
-| `/` | 홈 (소개 · 최근 프로젝트 3개 · 최근 글) | `index.html` |
+| `/` | 홈 (소개 · 최근 프로젝트 3개 · 최근 글. 최근 글은 글이 있을 때만 나옴) | `index.html` |
 | `/projects/` | 프로젝트 목록 (팀 / 개인 탭, `/projects/#personal`은 개인 탭) | `projects.html` |
 | `/projects/이름/` | 프로젝트 상세 | `_projects/이름.md` |
-| `/blog/` | Tech Blog (위: 배운 영역 카드, 아래: 최신순 글 목록 + 영역 태그. `/blog/#area-spring`처럼 영역 하나만 열 수 있음) | `blog.md` · `_layouts/blog.html` |
+| `/blog/` | Tech Blog — 포트폴리오용 글 (위: 영역 카드, 아래: 최신순 글 목록 + 영역 태그. 글이 없으면 「첫 글을 준비하고 있어요」) | `blog.md` · `_layouts/blog.html` |
 | `/about/` | 자기소개 · Skills · GitHub | `about.md` |
 
 ## 프로젝트 추가하기
@@ -91,13 +91,15 @@ architecture:
 
 ## 블로그 글 쓰기
 
-`_posts/YYYY-MM-DD-제목.md`로 만든다. 글쓰기 규칙과 Front Matter 양식은 `CLAUDE.md`에 있다.
+**공부 기록(개념 정리 · 트러블슈팅)은 이 저장소가 아니라 [my-blog](https://github.com/JHee0209/my-blog)에 쓴다.** `/note` · `/trouble` · `/learn` 스킬도 그 저장소에 있다.
 
-- Front Matter의 `area:`로 Tech Blog의 영역(Java · Spring · JPA · Servlet·Web · Database · CSS · Git·Tools)이 정해진다.
-- 영역 이름 · 설명 · 색 · 순서는 `_data/blog_areas.yml`에서 고친다. 새 영역도 여기에 한 줄 추가하면 된다.
-- 「배운 영역」 카드는 최근에 글을 쓴 영역부터 자동으로 정렬된다. 카드나 글 옆 영역 태그를 누르면 그 영역 글만 보인다.
-- 글 목록은 최신순으로 한 페이지에 10개씩 나오고, 아래 페이지 번호로 넘긴다.
-- 글 목록에 보이는 요약은 본문 첫 문단이다.
+이 Tech Blog에는 프로젝트를 하며 고민한 문제, 설계 결정, 해결 과정처럼 포트폴리오로 보여 줄 글만 올린다.
+
+- `_posts/YYYY-MM-DD-제목.md`로 만든다. Front Matter 양식은 `CLAUDE.md`에 있다.
+- Front Matter의 `area:`로 영역이 정해진다. 영역 이름 · 설명 · 색은 `_data/blog_areas.yml`에서 고치고, 새 영역도 여기에 한 줄 추가한다.
+- 영역 카드는 최근에 글을 쓴 영역부터 나온다. 카드나 글 옆 영역 태그를 누르면 그 영역 글만 보인다.
+- 글 목록은 최신순, 한 페이지에 10개씩. 목록에 보이는 요약은 본문 첫 문단이다.
+- 첫 글을 올리면 홈의 「최근 글」과 검색창의 「최근 글」이 자동으로 나타난다.
 
 ## 그 밖에 고칠 곳
 

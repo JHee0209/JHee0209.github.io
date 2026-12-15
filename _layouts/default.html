@@ -229,6 +229,7 @@
 
     .search-list { list-style: none; margin: 0; padding: 0; }
     .search-cols[hidden], .search-list[hidden] { display: none; }
+    .search-cols.is-single { grid-template-columns: 1fr; }
 
     .search-list a {
       display: flex;
@@ -289,7 +290,7 @@
       <ul class="navbar-menu">
         <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="is-active"{% endif %}>Home</a></li>
         <li><a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} class="is-active"{% endif %}>Projects</a></li>
-        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.layout == 'category' or page.url == '/archive/' or page.url == '/tags/' or page.url == '/timeline/' %} class="is-active"{% endif %}>Tech Blog</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.url == '/tags/' %} class="is-active"{% endif %}>Tech Blog</a></li>
         <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="is-active"{% endif %}>About</a></li>
       </ul>
       <button class="search-btn" id="searchBtn" aria-expanded="false" aria-controls="searchDropdown">
@@ -328,7 +329,8 @@
       </div>
 
       <!-- 입력 전: 최근 글 · 프로젝트 바로가기 -->
-      <div class="search-cols" id="searchDefault">
+      <div class="search-cols{% if site.posts.size == 0 %} is-single{% endif %}" id="searchDefault">
+        {% if site.posts.size > 0 %}
         <div>
           <p class="search-col-title">최근 글</p>
           <ul class="search-list">
@@ -338,6 +340,7 @@
             {% endfor %}
           </ul>
         </div>
+        {% endif %}
         <div>
           <p class="search-col-title">프로젝트</p>
           <ul class="search-list">

@@ -57,6 +57,8 @@ layout: default
     </section>
     {% endif %}
 
+    {% if page.architecture %}{% include architecture.html %}{% endif %}
+
     <div class="pj-body">
       <article class="pf-prose">
         {{ content }}

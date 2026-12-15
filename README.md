@@ -61,6 +61,34 @@ gallery:                      # 하단 이미지 (선택)
 - 이미지는 `assets/images/projects/`, PDF는 `assets/files/`에 넣는다.
 - 파일 이름은 영문 소문자와 하이픈만 쓴다.
 
+### 시스템 구조도 (선택)
+
+프로젝트 Front Matter에 `architecture:`를 넣으면 상세 페이지 숫자 카드 아래에 「시스템 구조」가 나온다. 내가 구현한 칸은 빨간 점선, 일부 구현은 주황 점선으로 표시되고, 아래 「내가 구현한 영역」 카드와 연결된다. `_projects/locori.md`가 가장 완성된 예시다.
+
+```yaml
+architecture:
+  caption: 구조 한두 줄 설명
+  repo: https://github.com/owner/repo   # PR 번호 링크에 씀
+  solo: true                           # 1인 프로젝트면 표시 대신 「전체 직접 구현」
+  layers:                              # 위에서 아래로 그린다
+    - name: 서버
+      host: Spring Boot · Java 21
+      cols: 3                          # 한 줄에 놓을 칸 수
+      nodes:
+        - label: 쿠폰
+          note: 가게 · 상인회 쿠폰
+          id: coupon                   # 아래 카드와 연결할 이름
+          mine: full                   # full(내 담당) · part(일부) · 비우면 팀원 담당
+      link: Spring Data JPA            # 다음 층으로 가는 화살표 설명. 비우면 화살표 대신 구분선
+  mine:                                # 「내가 구현한 영역」 카드
+    - id: coupon
+      title: 쿠폰
+      part: false
+      did:
+        - 한 일과 수치 (**굵게** 가능)
+      prs: [254, 367]
+```
+
 ## 블로그 글 쓰기
 
 `_posts/YYYY-MM-DD-제목.md`로 만든다. 글쓰기 규칙과 Front Matter 양식은 `CLAUDE.md`에 있다.

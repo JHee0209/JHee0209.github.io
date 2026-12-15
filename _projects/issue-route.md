@@ -20,6 +20,64 @@ links:
   - label: GitHub 저장소
     url: https://github.com/JHee0209/github_issue_route
     kind: code
+architecture:
+  caption: 빌드 없는 정적 웹 도구다. 브라우저가 GitHub REST API를 직접 불러 노선도를 그린다.
+  repo: https://github.com/JHee0209/github_issue_route
+  solo: true
+  layers:
+    - name: 사용자
+      nodes:
+        - label: 팀원
+          note: 저장소 주소 입력 · ?repo= 링크 공유
+      link: 브라우저
+    - name: 화면
+      host: Netlify · HTML · CSS · JavaScript
+      cols: 3
+      nodes:
+        - id: ui
+          label: main.js
+          note: 시작 화면 · 버튼 · 처음 실행
+        - id: ui
+          label: render.js
+          note: 노선 · 자세히 보기 · 가는 길 · 표
+        - id: deps
+          label: deps.js
+          note: 선행 관계 읽기 · 상태 판단
+        - id: github
+          label: github.js
+          note: 이슈 · PR · 브랜치 불러오기
+        - id: github
+          label: common.js
+          note: 저장소 · 토큰 · 공통 상태
+        - id: ui
+          label: index.html · style.css
+          note: 화면 뼈대 · 디자인
+      link: fetch · 토큰은 api.github.com에만 전송
+    - name: 외부
+      cols: 2
+      nodes:
+        - id: github
+          label: GitHub REST API
+          note: 시간당 60번, 토큰을 넣으면 5,000번
+        - id: github
+          label: 브라우저 저장소
+          note: 토큰은 사용자 브라우저에만 보관
+  mine:
+    - id: deps
+      title: 선행 관계와 상태 판단
+      did:
+        - 이슈 본문의 「선행」 · Depends on · Blocked by 표기를 읽어 대기 관계 계산
+        - 브랜치 · PR 흔적과 라벨로 이슈 상태 **6가지** 자동 판단
+    - id: github
+      title: GitHub 조회와 토큰
+      did:
+        - 이슈 · PR · 브랜치를 불러와 담당자별로 정리
+        - 토큰 없이 공개 저장소 조회, 토큰은 브라우저에만 보관
+    - id: ui
+      title: 노선도 화면
+      did:
+        - 담당자 한 명이 노선 하나, 이슈 하나가 역 하나인 노선도
+        - 먼저 풀 이슈, 이 이슈까지 가는 길, 누가 누구를 기다리는지 표
 metrics:
   - value: "256개"
     label: LOCORI 저장소 이슈를 노선도 한 장으로

@@ -23,6 +23,114 @@ files:
     url: /assets/files/gravit-personal.pdf
   - label: 팀 발표 자료
     url: /assets/files/gravit-team.pdf
+architecture:
+  caption: 프론트는 3D 장면과 HUD, 데이터 계층으로 나누고, 서버는 GitHub를 읽기 전용으로 동기화한다. 서비스는 배포하지 않고 로컬에서 실행한다.
+  repo: https://github.com/SamdoRyu/GRAVIT
+  layers:
+    - name: 사용자
+      nodes:
+        - label: 수강생 팀
+          note: GitHub 로그인
+        - label: 강사
+          note: 요청함 · 컨벤션 관리
+      link: 브라우저
+    - name: 화면
+      host: React 19 · TypeScript · Vite
+      cols: 3
+      nodes:
+        - label: 3D 우주정거장
+          note: Three.js(R3F) · 장면 · 배치
+        - id: entry
+          label: 진입 화면
+          note: 로그인 · 사무실 고르기 · 열기
+          mine: full
+        - id: hud
+          label: HUD
+          note: 상단 바 · 관리 패널 · 대화상자
+          mine: full
+        - id: ds
+          label: 데이터 계층
+          note: DataSource · 타입 · Zustand store
+          mine: full
+        - id: ds
+          label: mock / API 구현
+          note: "?source=mock 이면 서버 없이 실행"
+          mine: full
+        - id: report
+          label: 회고 리포트 · 오류 화면
+          note: 작성 흐름 · 오류 4가지
+          mine: full
+      link: /api/** 요청 (Vite 프록시) · 실시간 알림은 SSE
+    - name: 서버
+      host: Spring Boot 4.1 · Java 21
+      cols: 4
+      nodes:
+        - label: 인증 · 인가
+          note: GitHub App OAuth · 세션 · CSRF
+        - label: 사무실 · Snapshot
+          note: 화면 데이터 조립
+        - label: GitHub 동기화
+          note: 5분 폴링 · 수동 동기화
+        - label: 회의 · 안건
+          note: 스탠드업
+        - label: 도움 요청
+          note: 질문 · 안건 연결
+        - label: 회고 리포트
+          note: 기술 결정 카드
+        - label: 강사
+          note: 요청함 · 컨벤션
+        - label: PR 평가 · 작업 마감
+          note: 익명 평가
+      link: Spring Data JPA · Flyway · GitHub API
+    - name: 데이터 · 외부
+      cols: 2
+      nodes:
+        - label: MySQL 8.4
+          note: Docker Compose · Flyway V1 ~ V8
+        - label: GitHub
+          note: GitHub App · 읽기 전용
+    - name: 협업
+      cols: 2
+      nodes:
+        - id: contract
+          label: 공통 API 계약
+          note: 계약 문서 · Java DTO · TS 타입 · 예시 JSON
+          mine: part
+        - label: GitHub Actions CI
+          note: 프론트 · 백엔드 검사, 승인 1명
+  mine:
+    - id: ds
+      title: 데이터 계층 (DataSource)
+      did:
+        - 화면과 서버 사이에 DataSource 창구를 두어 서버 없이 mock으로 먼저 개발
+        - 서버가 생긴 뒤 같은 규칙으로 Spring API 연결, 화면 코드는 그대로
+        - 초기 DataSource 핵심 메서드 **10개**
+      prs: [75, 113, 161]
+    - id: entry
+      title: 진입 화면
+      did:
+        - GitHub 로그인, 사무실 고르기, 사무실 열기
+        - 동기화 진행 상태와 마지막 성공 시각 표시
+      prs: [161, 170, 95]
+    - id: hud
+      title: HUD
+      did:
+        - 상단 바에 저장소 이름을 보여 지금 어느 레포의 사무실인지 바로 알게 함
+        - 관리 메뉴를 기록 · 강사 · 계정 세 묶음으로 정리
+      prs: [266]
+    - id: report
+      title: 회고 리포트 · 오류 화면
+      did:
+        - 내보내기 한 번으로 목록 저장과 파일 다운로드가 같이 되는 회고 작성 흐름
+        - 실패 범위에 맞춘 오류 화면 **4가지**
+      prs: [343, 284]
+    - id: contract
+      title: 안건 철회 규칙
+      part: true
+      did:
+        - 안건을 철회해도 도움 요청 카드가 남던 문제를 서버 상태 기준으로 고침
+        - 프론트와 서버가 함께 따를 철회 규칙을 계약 문서로 정리
+      prs: [323, 319]
 metrics:
   - value: "43개"
     label: 내가 작성해 main에 병합된 PR

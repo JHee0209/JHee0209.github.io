@@ -790,3 +790,176 @@
   .hx-live, .hx-caret, .hx-term, .hx-term.pf-rise, .t-cursor { animation: none; }
   .hx-term.pf-rise { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   시스템 구조도 (프로젝트 상세) — _includes/architecture.html
+   내가 구현한 칸은 빨간 점선, 일부 구현은 주황 점선
+   ========================================================= */
+.ar {
+  --mine: #F04452;
+  --part: #F59E0B;
+  margin: 0 0 3rem;
+  padding: 1.8rem 1.8rem 1.6rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--pf-shadow);
+}
+.ar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.ar-head h2 {
+  margin: 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--accent);
+  color: var(--pf-ink);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.ar-head p { margin: 0.6rem 0 0; max-width: 620px; color: var(--pf-muted); font-size: 0.9rem; line-height: 1.7; }
+.ar-tools { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.ar-legend { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--pf-text); font-size: 0.8rem; font-weight: 600; }
+.ar-legend i { width: 18px; height: 12px; border: 2px dashed var(--mine); border-radius: 4px; background: color-mix(in srgb, var(--mine) 8%, #fff); }
+.ar-legend i.is-part { border-color: var(--part); background: color-mix(in srgb, var(--part) 10%, #fff); }
+.ar-toggle {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pf-ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ar-toggle[aria-pressed="true"] { background: var(--pf-ink); border-color: var(--pf-ink); color: #fff; }
+
+.ar-solo {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.ar.is-solo .ar-mine-card { border-color: color-mix(in srgb, var(--accent) 25%, transparent); border-left-color: var(--accent); }
+.ar.is-solo .ar-node.is-hot { box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 25%, transparent); border-color: var(--accent); }
+
+/* 층 */
+.ar-board { display: flex; flex-direction: column; }
+.ar-layer { display: grid; grid-template-columns: 130px 1fr; gap: 1rem; align-items: stretch; }
+.ar-layer-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  background: #f6f5fb;
+}
+.ar-layer-label strong { color: var(--pf-ink); font-size: 0.9rem; font-weight: 800; }
+.ar-layer-label span { color: var(--pf-muted); font-size: 0.72rem; line-height: 1.45; }
+.ar-nodes { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0.6rem; }
+.ar-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 58px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #e6e4ef;
+  border-radius: 12px;
+  background: #fff;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.ar-node strong { color: var(--pf-ink); font-size: 0.88rem; font-weight: 700; }
+.ar-node span { color: var(--pf-muted); font-size: 0.74rem; line-height: 1.45; }
+.ar-node.is-mine { border: 2px dashed var(--mine); background: color-mix(in srgb, var(--mine) 6%, #fff); }
+.ar-node.is-part { border: 2px dashed var(--part); background: color-mix(in srgb, var(--part) 8%, #fff); }
+.ar-badge {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--mine);
+  color: #fff !important;
+  font-size: 0.66rem !important;
+  font-weight: 800;
+  line-height: 1.6 !important;
+}
+.ar-badge.is-part { background: var(--part); }
+.ar-node.is-hot { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(240, 68, 82, 0.2); }
+.ar-node.is-part.is-hot { box-shadow: 0 10px 22px rgba(245, 158, 11, 0.25); }
+.ar.is-focus .ar-node:not(.is-mine):not(.is-part) { opacity: 0.28; }
+
+/* 층 사이 연결선 */
+.ar-link { display: grid; grid-template-columns: 130px 1fr; gap: 1rem; align-items: center; height: 44px; padding: 4px 0; }
+.ar-arrow { grid-column: 2; grid-row: 1; justify-self: center; align-self: stretch; position: relative; width: 2px; background: #cfcbe0; }
+.ar-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -1px;
+  width: 8px; height: 8px;
+  border-right: 2px solid #cfcbe0;
+  border-bottom: 2px solid #cfcbe0;
+  transform: translateX(-50%) rotate(45deg);
+}
+.ar-link em {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  transform: translateX(calc(50% + 14px));
+  padding: 0.1rem 0.55rem;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--pf-muted);
+  font-size: 0.72rem;
+  font-style: normal;
+  white-space: nowrap;
+}
+.ar-gap { height: 18px; border-bottom: 1px dashed #e6e4ef; margin-bottom: 18px; }
+
+/* 내가 구현한 영역 카드 */
+.ar-mine { margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid #eeecf5; }
+.ar-mine h3 { margin: 0 0 0.9rem; color: var(--pf-ink); font-size: 1.05rem; font-weight: 800; }
+.ar-mine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.8rem; }
+.ar-mine-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--mine) 25%, transparent);
+  border-left: 4px solid var(--mine);
+  border-radius: 12px;
+  background: #fff;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.ar-mine-card.is-part { border-color: color-mix(in srgb, var(--part) 30%, transparent); border-left-color: var(--part); }
+.ar-mine-card.is-hot { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(60, 48, 150, 0.12); }
+.ar-mine-top { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
+.ar-mine-top strong { color: var(--pf-ink); font-size: 0.95rem; font-weight: 800; }
+.ar-mine-top .ar-badge { position: static; }
+.ar-mine-card ul { margin: 0; padding: 0; list-style: none; }
+.ar-mine-card li { position: relative; margin-bottom: 0.35rem; padding-left: 0.9rem; color: var(--pf-text); font-size: 0.84rem; line-height: 1.6; }
+.ar-mine-card li::before { content: ""; position: absolute; left: 0.1rem; top: 0.65rem; width: 4px; height: 4px; border-radius: 50%; background: #b9b5cc; }
+.ar-mine-card li strong { color: var(--pf-ink); }
+.ar-prs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0 0; }
+.ar-prs a {
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: #f4f3f8;
+  color: var(--pf-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ar-prs a:hover { background: var(--tint); color: var(--accent); }
+
+@media (max-width: 760px) {
+  .ar { padding: 1.3rem 1rem; }
+  .ar-layer, .ar-link { grid-template-columns: 1fr; gap: 0.5rem; }
+  .ar-arrow, .ar-link em { grid-column: 1; }
+  .ar-link em { max-width: 46%; white-space: normal; transform: translateX(calc(50% + 10px)); text-align: left; line-height: 1.4; }
+  .ar-link { height: 56px; }
+  .ar-nodes.is-single { grid-template-columns: 1fr; }
+  .ar-layer-label { flex-direction: row; align-items: baseline; gap: 0.5rem; padding: 0.4rem 0.7rem; }
+  .ar-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

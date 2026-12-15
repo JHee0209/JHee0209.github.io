@@ -25,6 +25,104 @@ files:
     url: /assets/files/locori-notification-study.pdf
   - label: 팀 발표 자료
     url: /assets/files/locori-team.pdf
+architecture:
+  caption: 데이터는 하나, 화면은 역할마다 다르다. 서버는 예약 · 쿠폰 · 잔액을 한 트랜잭션으로 묶기 위해 도메인별 모듈로 나눈 모놀리스다.
+  repo: https://github.com/Leave-421/alley-crm
+  layers:
+    - name: 사용자
+      nodes:
+        - label: 손님
+          note: 회원 · 비회원 예약
+        - label: 사장님
+          note: 예약 관리 · 방문 기록
+        - label: 상인회
+          note: 대시보드 · 공동 기금
+      link: HTTPS
+    - name: 화면
+      host: Vercel
+      nodes:
+        - label: React 19 · Vite
+          note: 역할별 화면 · 3D 골목 지도
+      link: /api/* 요청을 서버로 전달 · 실시간 알림은 SSE
+    - name: 서버
+      host: Render · Spring Boot 4 · Java 21
+      cols: 3
+      nodes:
+        - label: 예약
+          note: 정원 · 변경 · 취소
+        - id: recommend
+          label: 코스 추천
+          note: 방문 흐름 · 지역 인기
+          mine: full
+        - id: coupon
+          label: 쿠폰
+          note: 가게 · 상인회 쿠폰
+          mine: full
+        - id: notify
+          label: 알림 · SSE
+          note: 행사 알림 저장
+          mine: part
+        - label: 정산
+          note: 소개 수수료 · 월 정산
+        - label: 잔액 · 공동 기금
+          note: 가상 잔액
+        - label: 분석
+          note: 방문 흐름 · 재방문 지표
+        - label: 계정 · 가게 · 고객
+          note: 로그인 · 권한
+        - id: seed
+          label: 시연 데이터
+          note: 대표 메뉴 · 이미지
+          mine: full
+      link: Spring Data JPA · Flyway
+    - name: 데이터
+      cols: 2
+      nodes:
+        - label: TiDB Cloud
+          note: 운영 DB (MySQL 호환)
+        - label: MySQL 8.4
+          note: 로컬 · CI 테스트 (Testcontainers)
+    - name: 협업
+      cols: 2
+      nodes:
+        - id: contract
+          label: 기획 · API 계약 문서
+          note: 요청 · 응답 · 에러 코드 기준
+          mine: part
+        - label: GitHub Actions CI
+          note: 프론트 lint · build, 백엔드 test · bootJar
+  mine:
+    - id: recommend
+      title: 코스 추천
+      did:
+        - 추천 세 칸 중 두 칸은 방문 흐름, 한 칸은 지역 인기로 먼저 배치
+        - 방문 흐름 추천이 노출되는 가게 15곳 중 **1곳 → 12곳**
+      prs: [360]
+    - id: coupon
+      title: 쿠폰
+      did:
+        - 선착순 쿠폰은 남은 수량이 있을 때만 발급하는 조건부 UPDATE로, 3장 한정 · 8명 동시 요청에서 **초과 발급 0건**
+        - 가게 탈퇴 · 운영 중단과 겹치면 가게 행을 먼저 잠가 잘못된 발급과 복원을 막음
+        - 예약이 취소돼도 지표에서 빠지지 않는 쿠폰 적용 이력
+      prs: [254, 367, 541, 535]
+    - id: notify
+      title: 행사 알림 저장
+      part: true
+      did:
+        - 회원 1만 명 알림 저장 SQL **20,001회 → 1회** (INSERT … SELECT)
+        - 행사가 커밋된 뒤 별도 트랜잭션으로 저장, 알림 완료 p95 **7.8초 → 0.12초**
+      prs: [470, 478]
+    - id: seed
+      title: 시연 데이터
+      did:
+        - 대표 메뉴 · 이미지 시드로 메뉴 API와 지도 화면을 같은 데이터로 검증
+      prs: [533]
+    - id: contract
+      title: 기획 · API 계약
+      part: true
+      did:
+        - 코스 제안 API 계약을 정하고, 팀원이 그 계약대로 추천 화면을 구현
+        - 기획 PR 18건
 metrics:
   - value: "20,001 → 1"
     label: 알림 1만 건 저장에 쓴 SQL 실행 수

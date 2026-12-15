@@ -21,6 +21,113 @@ links:
 files:
   - label: 최종 발표 자료
     url: /assets/files/washed-team-final.pdf
+architecture:
+  caption: Next.js 하나로 화면과 서버 API를 함께 만들었다. 배정 · 만료 · 권한 · 시간 정책은 브라우저가 아니라 서버가 판정한다.
+  repo: https://github.com/JHee0209/Washed
+  layers:
+    - name: 사용자
+      nodes:
+        - label: 기숙사 학생
+          note: 모바일 · 4개 언어
+        - label: 관리자
+          note: 데스크톱 관리 콘솔
+      link: HTTPS
+    - name: 화면
+      host: Vercel · Next.js 16 · React 19
+      nodes:
+        - id: machine
+          label: 사용자 화면
+          note: 홈 · 줄서기 · 사용 타이머 · 알림
+          mine: part
+        - label: 관리자 콘솔
+          note: 기기 · 사용자 · 문의 관리
+      link: Route Handler(/api) 호출
+    - name: 서버
+      host: Next.js Route Handler · TypeScript
+      cols: 3
+      nodes:
+        - id: auth
+          label: 로그인 · 인증
+          note: 세션 · 회원가입 · 비밀번호 재설정
+          mine: part
+        - id: machine
+          label: 기기 상태 · 사용 종료
+          note: 세탁기 · 건조기 상태
+          mine: full
+        - id: time
+          label: 시간 안내
+          note: 경고 시각 · 다음 배정 예상 시간
+          mine: full
+        - id: push
+          label: Web Push 알림
+          note: 구독 · 발송
+          mine: full
+        - label: 줄서기 · 자동 배정
+          note: FIFO 대기열
+        - label: QR 인증
+          note: 정적 QR + HMAC 검증
+        - label: 만료 스케줄러
+          note: 배정 · 수거 만료 판정
+        - label: 알림함
+          note: 읽음 · 안 읽음
+        - label: 이용 기록 · 문의 · 프로필
+          note: 사용자 정보
+      link: Neon 서버리스 드라이버 · 외부 서비스 호출
+    - name: 데이터 · 외부
+      cols: 3
+      nodes:
+        - label: PostgreSQL
+          note: Neon (Preview · Production 분리)
+        - id: push
+          label: 브라우저 푸시 서비스
+          note: web-push 라이브러리로 발송
+          mine: full
+        - id: email
+          label: Resend
+          note: 인증 · 안내 메일 발송
+          mine: part
+    - name: 협업
+      cols: 2
+      nodes:
+        - id: integration
+          label: GitHub · Vercel Preview
+          note: dev 통합 · main 배포, PR마다 미리보기
+          mine: part
+        - label: Claude Code 규칙
+          note: CLAUDE.md · Skill · 검증 순서
+  mine:
+    - id: auth
+      title: 로그인 · 인증
+      part: true
+      did:
+        - 사용자가 서비스에 들어오는 로그인 · 인증 흐름
+    - id: machine
+      title: 홈 기기 상태 · 사용 종료
+      did:
+        - 홈에서 세탁기 · 건조기 상태를 보여 주는 기능
+        - 사용 종료 처리
+    - id: time
+      title: 시간 안내
+      did:
+        - 정책 시간에 맞춘 경고 시각 표시
+        - 다음 배정 예상 시간 안내
+      prs: [88]
+    - id: push
+      title: Web Push 알림
+      did:
+        - 브라우저 Push 알림 구독과 발송
+    - id: email
+      title: 메일 발송 검증
+      part: true
+      did:
+        - 이메일 발송을 실제 운영 환경에서 검증
+    - id: integration
+      title: 프로젝트 통합
+      part: true
+      did:
+        - README와 dev 통합 흐름 관리
+        - "대표 PR (팀 역할 분담표 기준)"
+      prs: [15, 16, 17, 23, 27, 70, 71, 73, 83, 90]
 metrics:
   - value: "12 / 12"
     label: MVP 기능 완료

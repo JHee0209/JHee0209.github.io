@@ -1,0 +1,97 @@
+{% comment %}
+  프로젝트 시스템 구조도. 프로젝트 Front Matter의 `architecture:`로 그린다.
+  mine: full(내가 구현) / part(일부 구현)인 칸은 빨간 점선으로 표시하고,
+  아래 「내가 구현한 영역」 카드와 서로 연결된다(마우스를 올리면 함께 강조).
+{% endcomment %}
+{% assign arch = page.architecture %}
+<section class="ar{% if arch.solo %} is-solo{% endif %}" id="architecture" aria-labelledby="arTitle">
+  <div class="ar-head">
+    <div>
+      <h2 id="arTitle">시스템 구조</h2>
+      {% if arch.caption %}<p>{{ arch.caption }}</p>{% endif %}
+    </div>
+    <div class="ar-tools">
+      {% if arch.solo %}
+      <span class="ar-solo">1인 프로젝트 · 전체 직접 구현</span>
+      {% else %}
+      <span class="ar-legend"><i class="is-mine"></i>내가 구현한 영역</span>
+      <span class="ar-legend"><i class="is-part"></i>일부 구현</span>
+      <button type="button" class="ar-toggle" aria-pressed="false" data-ar-toggle>내 담당만 보기</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ar-board">
+    {% for layer in arch.layers %}
+    <div class="ar-layer{% if layer.wide %} is-wide{% endif %}">
+      <div class="ar-layer-label">
+        <strong>{{ layer.name }}</strong>
+        {% if layer.host %}<span>{{ layer.host }}</span>{% endif %}
+      </div>
+      <div class="ar-nodes{% if layer.nodes.size == 1 %} is-single{% endif %}" style="--cols: {{ layer.cols | default: layer.nodes.size }};">
+        {% for n in layer.nodes %}
+        <div class="ar-node{% if n.mine == 'full' %} is-mine{% elsif n.mine == 'part' %} is-part{% endif %}"{% if n.id %} data-ar-id="{{ n.id }}"{% endif %}>
+          {% if n.mine == 'full' %}<span class="ar-badge">내 담당</span>{% elsif n.mine == 'part' %}<span class="ar-badge is-part">일부</span>{% endif %}
+          <strong>{{ n.label }}</strong>
+          {% if n.note %}<span>{{ n.note }}</span>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% unless forloop.last %}
+    {% if layer.link %}
+    <div class="ar-link" aria-hidden="true">
+      <span class="ar-arrow"></span>
+      <em>{{ layer.link }}</em>
+    </div>
+    {% else %}
+    <div class="ar-gap" aria-hidden="true"></div>
+    {% endif %}
+    {% endunless %}
+    {% endfor %}
+  </div>
+
+  {% if arch.mine %}
+  <div class="ar-mine">
+    <h3>{% if arch.solo %}구현 포인트{% else %}내가 구현한 영역{% endif %}</h3>
+    <div class="ar-mine-grid">
+      {% for m in arch.mine %}
+      <article class="ar-mine-card{% if m.part %} is-part{% endif %}" data-ar-ref="{{ m.id }}">
+        <p class="ar-mine-top">
+          <strong>{{ m.title }}</strong>
+          {% unless arch.solo %}{% if m.part %}<span class="ar-badge is-part">일부</span>{% else %}<span class="ar-badge">내 담당</span>{% endif %}{% endunless %}
+        </p>
+        <ul>
+          {% for d in m.did %}<li>{{ d | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
+        </ul>
+        {% if m.prs %}<p class="ar-prs">{% for pr in m.prs %}<a href="{{ arch.repo }}/pull/{{ pr }}" target="_blank" rel="noopener">#{{ pr }}</a>{% endfor %}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('architecture');
+  if (!root) return;
+  var toggle = root.querySelector('[data-ar-toggle]');
+  if (toggle) toggle.addEventListener('click', function () {
+    var on = root.classList.toggle('is-focus');
+    toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    toggle.textContent = on ? '전체 보기' : '내 담당만 보기';
+  });
+  // 카드에 마우스를 올리면 구조도의 같은 칸을, 칸에 올리면 같은 카드를 함께 강조한다
+  function link(id, on) {
+    root.querySelectorAll('[data-ar-id="' + id + '"], [data-ar-ref="' + id + '"]').forEach(function (el) {
+      el.classList.toggle('is-hot', on);
+    });
+  }
+  root.querySelectorAll('[data-ar-ref], [data-ar-id]').forEach(function (el) {
+    var id = el.getAttribute('data-ar-ref') || el.getAttribute('data-ar-id');
+    el.addEventListener('mouseenter', function () { link(id, true); });
+    el.addEventListener('mouseleave', function () { link(id, false); });
+  });
+})();
+</script>

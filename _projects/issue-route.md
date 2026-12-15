@@ -20,6 +20,35 @@ links:
   - label: GitHub 저장소
     url: https://github.com/JHee0209/github_issue_route
     kind: code
+stack_flow:
+  caption: 팀원이 저장소 주소를 넣으면, 브라우저가 GitHub에서 이슈 · PR · 브랜치를 바로 불러와 담당자별 노선도로 그린다. 따로 만든 서버나 데이터베이스가 없다.
+  nodes:
+    - kind: 사용자
+      en: User
+      user: true
+      name: 팀원
+      sub: 저장소 주소 입력 · 링크 공유
+    - kind: 화면
+      en: Frontend
+      icons: [html5, css, javascript]
+      name: HTML · CSS · JavaScript
+      sub: 빌드 없는 정적 웹 · 노선도 그리기
+      host: Netlify 배포
+      host_icon: netlify
+    - kind: 외부 API
+      en: External
+      icons: [github]
+      name: GitHub REST API
+      sub: 이슈 · PR · 브랜치 조회
+  links: ["?repo= 링크", "fetch 요청"]
+  support_label: 보관 · 배포
+  support:
+    - glyph: lock
+      name: 브라우저 저장소
+      sub: 토큰은 사용자 브라우저에만 보관
+    - icon: netlify
+      name: Netlify
+      sub: 빌드 없이 정적 파일 배포
 architecture:
   caption: 빌드 없는 정적 웹 도구다. 브라우저가 GitHub REST API를 직접 불러 노선도를 그린다.
   repo: https://github.com/JHee0209/github_issue_route

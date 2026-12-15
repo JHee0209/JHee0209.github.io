@@ -61,6 +61,37 @@ gallery:                      # 하단 이미지 (선택)
 - 이미지는 `assets/images/projects/`, PDF는 `assets/files/`에 넣는다.
 - 파일 이름은 영문 소문자와 하이픈만 쓴다.
 
+### 프로젝트 구조 — 한눈에 보기 (선택)
+
+Front Matter에 `stack_flow:`와 `architecture:`를 둘 다 넣으면 상세 페이지 「프로젝트 구조」 카드에 탭 두 개가 생긴다. 처음에는 「한눈에 보기」(사용자 → 화면 → 서버 → DB 그림)가 보이고, 「기능별 · 내 담당」 탭에 아래 시스템 구조도가 나온다. 기술 로고는 `_data/tech_icons.yml`(Simple Icons)에서 가져온다.
+
+```yaml
+stack_flow:
+  caption: 개발을 모르는 사람도 읽을 수 있는 한두 문장
+  nodes:                         # 왼쪽부터 오른쪽으로
+    - kind: 사용자
+      en: User
+      user: true                 # 사람 아이콘
+      name: 손님 · 사장님
+      sub: 웹 브라우저로 접속
+    - kind: 서버
+      en: Backend
+      icons: [springboot, openjdk]   # _data/tech_icons.yml 키
+      name: Spring Boot 4.1 · Java 21
+      sub: 하는 일 한 줄
+      host: Render 배포
+      host_icon: render
+      mine: true                 # 내가 맡은 칸 (빨간 점선)
+  links: [HTTPS, "REST API"]     # 칸 사이 화살표 설명 (칸 수 - 1개)
+  support_label: 개발 · 운영      # 아래 줄 제목 (기본값 개발 · 운영)
+  support:
+    - icon: githubactions        # 로고 대신 glyph: bell | lock 도 가능
+      name: GitHub Actions
+      sub: PR마다 자동 검사
+```
+
+새 로고가 필요하면 `npm i simple-icons` 후 그 아이콘의 `title` · `hex` · `path`를 `_data/tech_icons.yml`에 추가한다.
+
 ### 시스템 구조도 (선택)
 
 프로젝트 Front Matter에 `architecture:`를 넣으면 상세 페이지 숫자 카드 아래에 「시스템 구조」가 나온다. 내가 구현한 칸은 빨간 점선, 일부 구현은 주황 점선으로 표시되고, 아래 「내가 구현한 영역」 카드와 연결된다. `_projects/locori.md`가 가장 완성된 예시다.

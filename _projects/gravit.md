@@ -23,6 +23,43 @@ files:
     url: /assets/files/gravit-personal.pdf
   - label: 팀 발표 자료
     url: /assets/files/gravit-team.pdf
+stack_flow:
+  caption: 수강생 팀과 강사가 3D 우주정거장 화면에서 팀의 이슈 · PR · 회의를 보면, 서버가 GitHub 저장소를 읽어 와 정리하고 데이터베이스에 저장한다. 서비스는 배포하지 않고 로컬에서 실행한다.
+  nodes:
+    - kind: 사용자
+      en: User
+      user: true
+      name: 수강생 팀 · 강사
+      sub: GitHub 계정으로 로그인
+    - kind: 화면
+      en: Frontend
+      icons: [react, typescript, threedotjs]
+      name: React 19 · TypeScript · Vite
+      sub: 3D 우주정거장 · 진입 화면 · HUD
+      host: 로컬 실행
+      mine: true
+    - kind: 서버
+      en: Backend
+      icons: [springboot, openjdk]
+      name: Spring Boot 4.1 · Java 21
+      sub: GitHub 동기화 · 회의 · 도움 요청 · 회고
+      host: 로컬 실행
+    - kind: 데이터베이스
+      en: Database
+      icons: [mysql, docker]
+      name: MySQL 8.4
+      sub: Docker Compose로 실행
+  links: [브라우저, "REST API · 실시간 알림(SSE)", "Spring Data JPA"]
+  support:
+    - icon: github
+      name: GitHub App
+      sub: 팀 저장소를 읽기 전용으로 동기화
+    - icon: githubactions
+      name: GitHub Actions
+      sub: 프론트 · 백엔드 자동 검사
+    - icon: flyway
+      name: Flyway
+      sub: DB 구조 변경 이력 관리
 architecture:
   caption: 프론트는 3D 장면과 HUD, 데이터 계층으로 나누고, 서버는 GitHub를 읽기 전용으로 동기화한다. 서비스는 배포하지 않고 로컬에서 실행한다.
   repo: https://github.com/SamdoRyu/GRAVIT

@@ -25,6 +25,45 @@ files:
     url: /assets/files/locori-notification-study.pdf
   - label: 팀 발표 자료
     url: /assets/files/locori-team.pdf
+stack_flow:
+  caption: 손님 · 사장님 · 상인회가 쓰는 웹 화면이 서버에 요청을 보내면, 서버가 예약 · 쿠폰 · 알림을 처리해 데이터베이스에 저장한다. 새 알림은 서버가 화면으로 바로 보내 준다.
+  nodes:
+    - kind: 사용자
+      en: User
+      user: true
+      name: 손님 · 사장님 · 상인회
+      sub: 웹 브라우저로 접속
+    - kind: 화면
+      en: Frontend
+      icons: [react, vite]
+      name: React 19 · Vite
+      sub: 역할별 화면 · 3D 골목 지도
+      host: Vercel 배포
+      host_icon: vercel
+    - kind: 서버
+      en: Backend
+      icons: [springboot, openjdk]
+      name: Spring Boot 4.1 · Java 21
+      sub: 예약 · 코스 추천 · 쿠폰 · 알림 · 정산
+      host: Render 배포
+      host_icon: render
+      mine: true
+    - kind: 데이터베이스
+      en: Database
+      icons: [tidb, mysql]
+      name: TiDB Cloud
+      sub: MySQL과 호환되는 클라우드 DB
+  links: [HTTPS, "REST API · 실시간 알림(SSE)", "Spring Data JPA"]
+  support:
+    - icon: githubactions
+      name: GitHub Actions
+      sub: PR마다 테스트 · 빌드 자동 검사
+    - icon: flyway
+      name: Flyway
+      sub: DB 구조 변경 이력 관리
+    - icon: mysql
+      name: MySQL 8.4 · Testcontainers
+      sub: 실제 DB로 테스트
 architecture:
   caption: 데이터는 하나, 화면은 역할마다 다르다. 서버는 예약 · 쿠폰 · 잔액을 한 트랜잭션으로 묶기 위해 도메인별 모듈로 나눈 모놀리스다.
   repo: https://github.com/Leave-421/alley-crm

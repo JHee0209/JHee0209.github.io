@@ -57,7 +57,50 @@ layout: default
     </section>
     {% endif %}
 
+    {% if page.stack_flow and page.architecture %}
+    <section class="ax" id="structure" aria-labelledby="axTitle">
+      <div class="ax-head">
+        <h2 id="axTitle">프로젝트 구조</h2>
+        <div class="ax-tabs" role="tablist" aria-label="구조 보기 방식">
+          <button type="button" role="tab" id="axTab1" aria-controls="axPanel1" aria-selected="true">한눈에 보기</button>
+          <button type="button" role="tab" id="axTab2" aria-controls="axPanel2" aria-selected="false" tabindex="-1">{% if page.architecture.solo %}기능별 구조{% else %}기능별 · 내 담당{% endif %}</button>
+        </div>
+      </div>
+      <div class="ax-panel" role="tabpanel" id="axPanel1" aria-labelledby="axTab1">{% include stack-flow.html %}</div>
+      <div class="ax-panel" role="tabpanel" id="axPanel2" aria-labelledby="axTab2" hidden>{% include architecture.html %}</div>
+    </section>
+    <script>
+    (function () {
+      var tabs = document.querySelectorAll('.ax-tabs [role="tab"]');
+      function show(i) {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(i); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+            show(n); tabs[n].focus();
+          }
+        });
+      });
+      var more = document.querySelector('.ax .sf-more');
+      if (more) more.addEventListener('click', function (e) {
+        e.preventDefault(); show(1);
+        document.getElementById('structure').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      if (location.hash === '#architecture') show(1);
+    })();
+    </script>
+    {% else %}
+    {% if page.stack_flow %}{% include stack-flow.html %}{% endif %}
     {% if page.architecture %}{% include architecture.html %}{% endif %}
+    {% endif %}
 
     <div class="pj-body">
       <article class="pf-prose">

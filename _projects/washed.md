@@ -21,6 +21,46 @@ links:
 files:
   - label: 최종 발표 자료
     url: /assets/files/washed-team-final.pdf
+stack_flow:
+  caption: 학생이 휴대폰으로 세탁기 · 건조기 줄을 서면, 서버가 배정 · 만료 · 남은 시간을 판정해 데이터베이스에 저장하고 차례가 오면 휴대폰으로 알림을 보낸다. 화면과 서버를 Next.js 하나로 만들어 Vercel에 함께 배포했다.
+  nodes:
+    - kind: 사용자
+      en: User
+      user: true
+      name: 기숙사 학생 · 관리자
+      sub: 모바일 · 4개 언어
+    - kind: 화면
+      en: Frontend
+      icons: [nextdotjs, react]
+      name: Next.js 16 · React 19
+      sub: 줄서기 · 사용 타이머 · 관리자 콘솔
+      host: Vercel 배포
+      host_icon: vercel
+    - kind: 서버
+      en: Backend
+      icons: [nextdotjs, typescript]
+      name: Next.js Route Handler
+      sub: 인증 · 기기 상태 · 배정 · 알림
+      host: Vercel 배포
+      host_icon: vercel
+      mine: true
+    - kind: 데이터베이스
+      en: Database
+      icons: [postgresql, neon]
+      name: PostgreSQL (Neon)
+      sub: Preview · Production 분리
+  links: [HTTPS, "API 호출 (/api)", "Neon 드라이버"]
+  support_label: 외부 서비스 · 협업
+  support:
+    - glyph: bell
+      name: Web Push
+      sub: 차례 · 만료 알림을 휴대폰으로
+    - icon: resend
+      name: Resend
+      sub: 인증 · 안내 메일 발송
+    - icon: github
+      name: GitHub · Vercel Preview
+      sub: PR마다 미리보기 배포
 architecture:
   caption: Next.js 하나로 화면과 서버 API를 함께 만들었다. 배정 · 만료 · 권한 · 시간 정책은 브라우저가 아니라 서버가 판정한다.
   repo: https://github.com/JHee0209/Washed

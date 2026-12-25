@@ -6,6 +6,10 @@ date: 2026-12-26 02:00:00 +0900
 project: LOCORI
 topic: 추천 로직
 tags: [Spring, MySQL, 추천, 동시성]
+thumbnail: /assets/images/blog/locori-recommendation-bundles.png
+thumbnail_width: 1804
+thumbnail_height: 872
+thumbnail_alt: 지도 핀 아래 방문 기반 추천 카드 두 장과 인기 추천 카드 한 장 일러스트
 key: "1곳 → 12곳"
 key_label: 첫 추천 묶음에 방문 기반이 보인 가게 (15곳 중)
 summary:

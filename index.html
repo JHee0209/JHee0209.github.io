@@ -16,15 +16,15 @@ summary: 깊이 고민하고, 함께 완성해 나가는 개발자 정주희의 
 
     <!-- 왼쪽: 소개 -->
     <div class="hx-text pf-rise d1">
-      <p class="hx-label"><span class="hx-live" aria-hidden="true"></span>정주희 · Developer</p>
+      <p class="hx-label"><span class="hx-live" aria-hidden="true"></span>정주희 · Portfolio</p>
       <h1 class="hx-title">
         깊이 고민하고,<br>
         함께 완성해 나가는<br>
         <span class="hx-type-line"><span class="hx-type" id="heroType" data-words='["개발자이자 팀원", "정주희입니다"]'>개발자이자 팀원</span><span class="hx-caret" aria-hidden="true"></span></span>
       </h1>
       <p class="hx-sub">
-        백엔드와 프론트엔드를 오가며<br class="pf-br">
-        여러 영역을 직접 맡아 보고 있습니다.
+        사용자가 겪는 불편을 끝까지 따라가 원인을 찾고,<br class="pf-br">
+        고친 결과를 숫자로 확인합니다.
       </p>
       <div class="hm-cta">
         <a class="pf-btn is-primary" href="#projects">프로젝트 보기</a>
@@ -50,7 +50,7 @@ summary: 깊이 고민하고, 함께 완성해 나가는 개발자 정주희의 
         <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cmd">whoami</span></div>
         <div class="t-out">정주희 — Developer</div>
         <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cmd">cat profile.txt</span></div>
-        <div class="t-out"><span class="t-key">mbti</span> ISFP</div>
+        <div class="t-out"><span class="t-key">mbti</span> ESFP</div>
         <div class="t-out"><span class="t-key">email</span> <a href="mailto:dodyo0293@gmail.com">dodyo0293@gmail.com</a></div>
         <div class="t-out"><span class="t-key">insta</span> <a href="https://www.instagram.com/zoohi.020/" target="_blank" rel="noopener">@zoohi.020</a></div>
         <div class="t-line"><span class="t-prompt">~ $</span> <span class="t-cmd">ls projects/</span></div>
@@ -89,13 +89,13 @@ summary: 깊이 고민하고, 함께 완성해 나가는 개발자 정주희의 
       </div>
       <div class="rp2-grid">
         {% for post in site.posts limit: 3 %}
-        {% assign area = site.data.blog_areas | where: "id", post.area | first %}
+        {% assign area = site.projects | where: "title", post.project | first %}
         <a class="pf-card rp2-card" href="{{ post.url | relative_url }}">
           <span class="rp2-tags">
-            {% if area %}<span class="rp2-area" style="--c: {{ area.color }};">{{ area.name }}</span>{% endif %}
+            {% if area %}<span class="rp2-area" style="--c: {{ area.accent }};">{{ area.title }}</span>{% endif %}
           </span>
           <h3>{{ post.title }}</h3>
-          <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 80 }}</p>
+          <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 80 }}</p>
           <span class="rp2-date">{{ post.date | date: "%Y.%m.%d" }}</span>
         </a>
         {% endfor %}

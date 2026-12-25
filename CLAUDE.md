@@ -26,19 +26,29 @@
 
 ```yaml
 ---
+layout: post
 title: "글 제목"
+description: 목록과 글 머리에 나오는 한 문장 요약
 date: 2026-12-20 21:00:00 +0900
-tags: [Spring, JPA]
-area: spring
+project: LOCORI            # _projects의 title과 똑같이. 목록의 프로젝트 탭 · 색 · 로고가 여기서 정해진다
+topic: MySQL               # 목록의 「프로젝트 / 기술 분류」. 글에서 실제로 다룬 기술만
+tags: [MySQL, Spring]
+thumbnail: /assets/images/blog/파일.png   # 선택. 없으면 프로젝트 색 + 로고 칸으로 대신 보인다
+thumbnail_width: 1804
+thumbnail_height: 872
+thumbnail_alt: 썸네일 설명
+summary:                   # 글 맨 위 요약 3줄
+  - label: 문제
+    text: …
+  - label: 해결
+    text: …
+  - label: 결과
+    text: …
+role: "내 역할과 PR 링크"
 ---
 ```
 
-| 항목 | 필수 | 설명 |
-|------|------|------|
-| `title` | 필수 | 글 제목 |
-| `date` | 필수 | `+0900`을 붙인다 |
-| `tags` | 선택 | 글 페이지 아래에 나오는 태그 |
-| `area` | 필수 | `_data/blog_areas.yml`의 `id` 중 하나. 새 영역이 필요하면 그 파일에 먼저 추가한다 |
+`area:`와 `_data/blog_areas.yml`은 더 이상 쓰지 않는다. 목록의 프로젝트 이름 색은 `_projects/*.md`의 `blog_color`(없으면 `accent`)를 쓴다.
 
 파일 이름은 `_posts/YYYY-MM-DD-영문-제목.md`.
 

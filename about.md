@@ -807,6 +807,30 @@ permalink: /about/
   .ab-check-card,
   .ab-chip { animation: none; }
 }
+
+/* ---- 핵심역량: 근거 한 줄 ---- */
+.ab-sec-h { display: flex; justify-content: center; margin-bottom: 1.1rem; }
+.ab-trait { display: flex; flex-direction: column; align-items: center; }
+.ab-trait h3 { font-size: 0.98rem; word-break: keep-all; }
+.ab-trait p { margin-bottom: 0; }
+.ab-proof { display: block; width: 100%; margin-top: 0.45rem; padding: 0.55rem 0.75rem; border-radius: 12px; background: rgba(241, 238, 255, 0.75);
+  color: #4b475f; font-size: 0.76rem; line-height: 1.5; text-align: left; text-decoration: none; word-break: keep-all; transition: background .2s; }
+.ab-trait p + .ab-proof { margin-top: auto; }
+.ab-proof b { margin-right: 0.35rem; color: #5b4ae0; font-weight: 800; }
+.ab-proof:hover { background: #e8e3ff; }
+
+/* ---- 학력 · 교육 · 자격증 ---- */
+.ab-career { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-bottom: 3.2rem; }
+.ab-cv-list { margin: 0; padding: 0; list-style: none; }
+.ab-cv-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid #efedf7; }
+.ab-cv-list li:first-child { border-top: 0; padding-top: 0.2rem; }
+.ab-cv-main b { display: block; color: #23212c; font-size: 0.9rem; font-weight: 700; }
+.ab-cv-main small { display: block; margin-top: 0.15rem; color: #8a869a; font-size: 0.75rem; }
+.ab-cv-date { flex: none; color: #6d6979; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ab-cv-date.is-now { padding: 0.2rem 0.6rem; border-radius: 999px; background: #efeaff; color: #5b4ae0; font-size: 0.74rem; }
+
+.ab-cv-sub { margin: 1.1rem 0 0.5rem; padding-top: 1rem; border-top: 1px dashed #e4e0f3; color: #8a869a; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; }
+@media (max-width: 860px) { .ab-career { grid-template-columns: 1fr; } }
 </style>
 
 
@@ -854,8 +878,8 @@ permalink: /about/
 
         <p class="ab-intro">
           <span class="mk">&ldquo;</span>
-          배워서 적용하는 것을 좋아하고,<br>
-          조금씩 더 나은 개발자가 되고 싶은 사람입니다.
+          사용자가 겪는 불편을 끝까지 따라가 원인을 찾고,<br>
+          고친 결과를 숫자로 확인하는 개발자입니다.
           <span class="mk">&rdquo;</span>
         </p>
 
@@ -907,41 +931,36 @@ permalink: /about/
     </section>
 
 
-    <!-- ============ 특성 3개 ============ -->
+    <!-- ============ 핵심역량 3개 (근거는 프로젝트에서 직접 한 일) ============ -->
 
+    <h2 class="ab-stack-title ab-sec-h ab-rise d4">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9l-4.4 3.5 1.5 5.7L12 15l-4.6 3.2 1.5-5.7L4.5 9l5.6-1.4z"></path></svg>
+      핵심역량
+    </h2>
     <section class="ab-traits">
 
       <div class="ab-trait ab-rise d4">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 15c-1 2-1 4-1 4s2 0 4-1"></path>
-            <path d="M9 15l-3-3c1-6 6-9 12-9 0 6-3 11-9 12z"></path>
-            <circle cx="14.5" cy="8.5" r="1.6"></circle>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20H2"></path></svg>
         </div>
-        <h3>지속적으로 배우는</h3>
-        <p>새로운 기술을 탐구하고,<br>하나씩 내 것으로 만들어갑니다.</p>
+        <h3>일단 재 보고 고쳐요</h3>
+        <p>느린 것 같으면 감으로 고치기 전에 먼저 재 봐요.<br>방법이 여러 개면 같은 조건에서 비교해 보고 골라요.</p>
       </div>
 
       <div class="ab-trait ab-rise d5">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 20h16"></path>
-            <path d="M14.5 4.5l4 4L9 18H5v-4z"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path><path d="M8.5 11l2 2 3.5-4"></path></svg>
         </div>
-        <h3>기록하는</h3>
-        <p>배운 것을 정리하고 공유하며<br>함께 성장하고 싶습니다.</p>
+        <h3>된 것 같아도 한 번 더 확인해요</h3>
+        <p>잘 돌아가는 것 같아도 동시에 몰리거나<br>실패하는 경우를 테스트로 다시 확인해요.</p>
       </div>
 
       <div class="ab-trait ab-rise d6">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 4h4v2.5a1.5 1.5 0 0 0 3 0V4h3v4h-2.5a1.5 1.5 0 0 0 0 3H20v4h-2.5a1.5 1.5 0 0 0 0 3H20v0h-4v-2.5a1.5 1.5 0 0 0-3 0V20H9v-4H6.5a1.5 1.5 0 0 1 0-3H9V9H6.5a1.5 1.5 0 0 1 0-3H9z"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg>
         </div>
-        <h3>문제를 해결하는</h3>
-        <p>작은 문제부터 차근차근<br>깊이 있게 이해하려고 노력합니다.</p>
+        <h3>직접 써 보면서 불편한 걸 찾아요</h3>
+        <p>만든 걸 사용자처럼 써 보다가<br>걸리는 부분이 보이면 붙잡고 고쳐요.</p>
       </div>
 
     </section>
@@ -962,6 +981,40 @@ permalink: /about/
           <div class="ab-stack">{% for item in g.items %}<span class="ab-tech">{{ item }}</span>{% endfor %}</div>
         </div>
 {% endfor %}      </div>
+    </section>
+
+
+    <!-- ============ 학력 · 교육 · 자격증 ============ -->
+    <section class="ab-career ab-rise d5" aria-label="학력 · 교육 · 자격증">
+
+      <div class="ab-card ab-cv">
+        <div class="ab-card-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c2 2 10 2 12 0v-5"></path></svg>
+          <h3>학력 · 교육 · 경험</h3>
+        </div>
+        <ul class="ab-cv-list">
+          <li><span class="ab-cv-main"><b>을지대학교 의료IT학과</b><small>학사</small></span><span class="ab-cv-date">2027.02 졸업 예정</span></li>
+          <li><span class="ab-cv-main"><b>원티드랩 개발 교육과정</b><small>팀 프로젝트 · 기술 블로그 작성</small></span><span class="ab-cv-date is-now">수강 중</span></li>
+        </ul>
+        <p class="ab-cv-sub">그 밖의 경험</p>
+        <ul class="ab-cv-list">
+          <li><span class="ab-cv-main"><b>올리브영 트윈시티점</b><small>매장 근무 · 고객 응대</small></span><span class="ab-cv-date">2026.01 – 2026.08</span></li>
+        </ul>
+      </div>
+
+      <div class="ab-card ab-cv">
+        <div class="ab-card-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L8 21l4-2 4 2-1-7.5"></path></svg>
+          <h3>자격증</h3>
+        </div>
+        <ul class="ab-cv-list">
+          <li><span class="ab-cv-main"><b>정보처리기사</b><small>한국산업인력공단</small></span><span class="ab-cv-date">2026.12</span></li>
+          <li><span class="ab-cv-main"><b>한국사능력검정시험 3급</b><small>국사편찬위원회</small></span><span class="ab-cv-date">2026.08</span></li>
+          <li><span class="ab-cv-main"><b>SQLD (SQL 개발자)</b><small>한국데이터산업진흥원</small></span><span class="ab-cv-date">2025.09</span></li>
+          <li><span class="ab-cv-main"><b>GTQ 2급 (그래픽기술자격)</b><small>한국생산성본부</small></span><span class="ab-cv-date">2022.09</span></li>
+        </ul>
+      </div>
+
     </section>
 
 
@@ -1034,21 +1087,21 @@ permalink: /about/
             <path d="M10 21h4"></path>
             <path d="M12 3a6 6 0 0 1 3.5 10.9c-.3.3-.5.7-.5 1.1H9c0-.4-.2-.8-.5-1.1A6 6 0 0 1 12 3z"></path>
           </svg>
-          <h3>이 블로그에서는&hellip;</h3>
+          <h3>Tech Blog에서는&hellip;</h3>
         </div>
 
         <div class="ab-list">
           <div>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg>
-            문제에 대한 정의
+            프로젝트하다 막혔던 문제
           </div>
           <div>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg>
-            개념을 쉽게 정리한 글
+            왜 그 방법을 골랐는지
           </div>
           <div>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg>
-            문제 해결 과정 기록
+            고친 뒤 달라진 점과 남은 숙제
           </div>
         </div>
 

@@ -9,6 +9,7 @@ role: 기획 · 디자인 · 개발 (1인)
 logo: /assets/images/projects/logos/issuro.svg
 thumbnail: /assets/images/projects/issuro-cover.jpg
 accent: "#5835ED"
+blog_color: "#6935ED"   # Tech Blog 목록에서 프로젝트 이름 · 썸네일 대체 배경에 쓰는 색
 tint: "#F0EDFE"
 stack: [JavaScript, HTML, CSS, Node.js, Vercel Functions, GitHub App, GitHub REST API, iron-session, Playwright]
 links:

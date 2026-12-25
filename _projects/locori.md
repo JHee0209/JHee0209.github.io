@@ -10,6 +10,7 @@ role: 백엔드 — 코스 추천 · 쿠폰 · 시드 데이터 · API 계약
 logo: /assets/images/projects/logos/locori.png
 thumbnail: /assets/images/projects/locori-cover.jpg
 accent: "#9B5DE5"
+blog_color: "#0E9F77"   # Tech Blog 목록에서 프로젝트 이름 · 썸네일 대체 배경에 쓰는 색
 tint: "#F6F0FD"
 stack: [Java 21, Spring Boot 4.1, JPA, MySQL 8.4 · TiDB, Flyway, JUnit · Testcontainers, React 19, Vite, SSE]
 links:

@@ -89,14 +89,14 @@ layout: default
 
 <script>
 var POSTS = [
-{% for post in site.posts %}{% assign a = site.data.blog_areas | where: "id", post.area | first %}{% assign tag_text = post.tags | join: " " %}
+{% for post in site.posts %}{% assign a = site.projects | where: "title", post.project | first %}{% assign tag_text = post.tags | join: " " %}
   {
     title: {{ post.title | jsonify }},
     url: {{ post.url | relative_url | jsonify }},
     date: {{ post.date | date: "%Y.%m.%d" | jsonify }},
     cat: {{ post.categories.first | default: "" | jsonify }},
-    area: {{ a.name | default: "" | jsonify }},
-    color: {{ a.color | default: "#4a3aff" | jsonify }},
+    area: {{ a.title | default: "" | jsonify }},
+    color: {{ a.accent | default: "#4a3aff" | jsonify }},
     excerpt: {{ post.excerpt | strip_html | normalize_whitespace | truncate: 80 | jsonify }},
     text: {{ post.content | strip_html | normalize_whitespace | append: " " | append: tag_text | downcase | jsonify }}
   }{% unless forloop.last %},{% endunless %}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.url == '/' %}정주희 · 포트폴리오{% else %}{{ page.title }} - {{ site.title }}{% endif %}</title>
-  {% assign meta_desc = page.summary | default: page.description | default: site.description | strip_html | strip_newlines %}
+  {% if page.layout == 'post' %}{% assign meta_desc = page.description | default: site.description %}{% else %}{% assign meta_desc = page.summary | default: page.description | default: site.description %}{% endif %}{% assign meta_desc = meta_desc | strip_html | strip_newlines %}
   <meta name="description" content="{{ meta_desc | escape }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title }}">
@@ -13,6 +13,12 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ page.thumbnail | default: '/assets/images/og.jpg' | absolute_url }}">
   <meta name="theme-color" content="#4a3aff">
+  <!-- 파비콘: 웃는 oo 심볼 (모든 페이지 공통). ?v= 는 예전 파비콘 캐시를 피하려는 것 -->
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}?v=2">
   <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
@@ -35,21 +41,29 @@
       position: relative;
       background: #fff;
       border-bottom: 1px solid #e5e5e5;
-      padding: 1rem 2rem;
+      padding: 0.75rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
 
+    /* 로고: Home은 손글씨 zoohi's + portfolio, 나머지 페이지는 웃는 oo 심볼.
+       어느 페이지든 로고 칸 높이를 40px로 고정해 헤더 높이가 바뀌지 않게 한다 */
     .navbar-logo {
-      font-size: 1.1rem;
-      font-weight: 600 !important;
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
       color: #222;
       text-decoration: none;
       white-space: nowrap;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif !important;
+      border-radius: 10px;
     }
+    .navbar-logo:focus-visible { outline: 2px solid #6935ED; outline-offset: 4px; }
+    .navbar-logo svg { display: block; flex: none; overflow: visible; }
+    .navbar-logo .zoohi-wordmark { width: 72px; height: auto; }
+    .navbar-logo .zoohi-symbol { width: 40px; height: 40px; }
+    .zoohi-pupil { transform-box: view-box; will-change: transform; }
 
     .navbar-right {
       display: flex;
@@ -269,7 +283,8 @@
     @media (max-width: 600px) {
       .navbar-right { gap: 1rem; }
       .navbar-menu { gap: 0.9rem; }
-      .top-navbar { padding: 0.85rem 1.25rem; }
+      .top-navbar { padding: 0.6rem 1.25rem; }
+      .navbar-logo .zoohi-wordmark { width: 65px; }
       .search-btn span { display: none; }
       .search-container { padding: 1.5rem 1.25rem 2rem; }
     }
@@ -284,7 +299,11 @@
 <div class="nav-wrap">
   <!-- 상단 네비바 -->
   <nav class="top-navbar">
-    <a href="{{ '/' | relative_url }}" class="navbar-logo">{{ site.title }}</a>
+    {% if page.url == '/' %}
+    <a href="{{ '/' | relative_url }}" class="navbar-logo is-home" aria-label="zoohi's portfolio 홈">{% include zoohi-wordmark.html %}</a>
+    {% else %}
+    <a href="{{ '/' | relative_url }}" class="navbar-logo" aria-label="zoohi's portfolio 홈으로">{% include zoohi-symbol.html %}</a>
+    {% endif %}
 
     <div class="navbar-right">
       <ul class="navbar-menu">
@@ -335,8 +354,8 @@
           <p class="search-col-title">최근 글</p>
           <ul class="search-list">
             {% for post in site.posts limit: 4 %}
-            {% assign a = site.data.blog_areas | where: "id", post.area | first %}
-            <li><a href="{{ post.url | relative_url }}" style="--c: {{ a.color | default: '#4a3aff' }};"><span class="s-dot"></span><span class="s-title">{{ post.title }}</span><span class="s-meta">{{ a.name }}</span></a></li>
+            {% assign a = site.projects | where: "title", post.project | first %}
+            <li><a href="{{ post.url | relative_url }}" style="--c: {{ a.accent | default: '#4a3aff' }};"><span class="s-dot"></span><span class="s-title">{{ post.title }}</span><span class="s-meta">{{ a.title }}</span></a></li>
             {% endfor %}
           </ul>
         </div>
@@ -376,7 +395,7 @@
 
   // 검색 대상: 글 제목 · 영역 · 태그, 프로젝트 이름 · 요약
   var ITEMS = [
-    {% for post in site.posts %}{% assign a = site.data.blog_areas | where: "id", post.area | first %}{ t: {{ post.title | jsonify }}, u: {{ post.url | relative_url | jsonify }}, m: {{ a.name | default: "글" | jsonify }}, c: {{ a.color | default: "#4a3aff" | jsonify }}, k: {{ post.tags | join: " " | append: " " | append: a.name | downcase | jsonify }} },
+    {% for post in site.posts %}{% assign a = site.projects | where: "title", post.project | first %}{ t: {{ post.title | jsonify }}, u: {{ post.url | relative_url | jsonify }}, m: {{ a.title | default: "글" | jsonify }}, c: {{ a.accent | default: "#4a3aff" | jsonify }}, k: {{ post.tags | join: " " | append: " " | append: a.title | downcase | jsonify }} },
     {% endfor %}{% for p in site.projects %}{ t: {{ p.title | jsonify }}, u: {{ p.url | relative_url | jsonify }}, m: "프로젝트", c: {{ p.accent | default: "#4a3aff" | jsonify }}, k: {{ p.summary | append: " " | append: p.role | downcase | jsonify }} }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ];
@@ -444,5 +463,70 @@
 })();
 </script>
 
+
+<script>
+// 로고 눈동자가 화면 어디에 있는 커서든 바라본다 (모바일은 터치 위치)
+(function () {
+  if (window.__zoohiEyes) return;            // 중복 등록 방지
+  window.__zoohiEyes = true;
+  var pupils = Array.prototype.slice.call(document.querySelectorAll('.zoohi-pupil'));
+  if (!pupils.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var eyes = pupils.map(function (el) {
+    var svg = el.ownerSVGElement;
+    // 최대 이동 거리(SVG 좌표). 눈동자 반지름 + 이동 거리 < 눈 안쪽 반지름이라 테두리 밖으로 나가지 않는다
+    return { el: el, svg: svg, cx: el.cx.baseVal.value, cy: el.cy.baseVal.value,
+             max: svg.classList.contains('zoohi-wordmark') ? 6.1 : 2.6, x: 0, y: 0, tx: 0, ty: 0 };
+  });
+  var pointer = null, raf = 0, last = 0;
+
+  function aim() {
+    eyes.forEach(function (e) {
+      e.tx = 0; e.ty = 0;
+      if (!pointer) return;
+      var m = e.svg.getScreenCTM();
+      if (!m) return;
+      // SVG 좌표 → 화면 좌표 (스크롤 · 창 크기와 상관없이 지금 위치)
+      var sx = m.a * e.cx + m.c * e.cy + m.e;
+      var sy = m.b * e.cx + m.d * e.cy + m.f;
+      var dx = pointer.x - sx, dy = pointer.y - sy;
+      var dist = Math.hypot(dx, dy);
+      if (dist < 0.5) return;
+      var k = e.max * Math.min(1, dist / 40) / dist;   // 아주 가까우면 조금만 움직인다
+      e.tx = dx * k; e.ty = dy * k;
+    });
+  }
+
+  function frame(now) {
+    raf = 0;
+    aim();
+    var dt = last ? Math.min(64, now - last) : 16;
+    last = now;
+    var t = reduce ? 1 : 1 - Math.exp(-dt / 38);      // 약 0.1초 안에 따라온다
+    var moving = false;
+    eyes.forEach(function (e) {
+      e.x += (e.tx - e.x) * t;
+      e.y += (e.ty - e.y) * t;
+      if (Math.abs(e.tx - e.x) > 0.02 || Math.abs(e.ty - e.y) > 0.02) moving = true;
+      else { e.x = e.tx; e.y = e.ty; }
+      e.el.style.transform = 'translate(' + e.x.toFixed(2) + 'px,' + e.y.toFixed(2) + 'px)';
+    });
+    if (moving) raf = requestAnimationFrame(frame); else last = 0;   // 멈추면 반복하지 않는다
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function look(x, y) { pointer = { x: x, y: y }; kick(); }
+  function rest() { pointer = null; kick(); }
+
+  window.addEventListener('pointermove', function (ev) { look(ev.clientX, ev.clientY); }, { passive: true });
+  window.addEventListener('pointerdown', function (ev) { look(ev.clientX, ev.clientY); }, { passive: true });
+  // 터치: 스크롤을 막지 않도록 passive로 위치만 읽는다
+  window.addEventListener('touchstart', function (ev) { var t = ev.touches[0]; if (t) look(t.clientX, t.clientY); }, { passive: true });
+  window.addEventListener('touchmove', function (ev) { var t = ev.touches[0]; if (t) look(t.clientX, t.clientY); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', rest);
+  window.addEventListener('blur', rest);
+  window.addEventListener('scroll', function () { if (pointer) kick(); }, { passive: true });
+  window.addEventListener('resize', function () { if (pointer) kick(); });
+})();
+</script>
 </body>
 </html>

@@ -277,7 +277,7 @@
 .hx-dots i:nth-child(2) { background: #febc2e; }
 .hx-dots i:nth-child(3) { background: #28c840; }
 .hx-term-title { flex: 1; text-align: center; color: #e4e1f5; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; word-spacing: 0.12em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.hx-term-title .hx-at { margin: 0 0.16em; color: #8f8aae; }
+.hx-term-title .hx-at { margin: 0 0.05em; color: #8f8aae; }
 .hx-term-title .hx-host { color: #c4b5ff; font-weight: 700; }
 .hx-replay {
   display: grid; place-items: center;

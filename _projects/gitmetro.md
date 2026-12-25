@@ -15,7 +15,7 @@ links:
     url: https://gitmetro.vercel.app
     kind: live
   - label: 예시 노선도
-    url: https://gitmetro.vercel.app/?example=1
+    url: /projects/gitmetro/demo/
     kind: live
   - label: GitHub 저장소
     url: https://github.com/JHee0209/GitMetro

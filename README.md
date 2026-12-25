@@ -85,7 +85,7 @@ stack_flow:
   links: [HTTPS, "REST API"]     # 칸 사이 화살표 설명 (칸 수 - 1개)
   support_label: 개발 · 운영      # 아래 줄 제목 (기본값 개발 · 운영)
   support:
-    - icon: githubactions        # 로고 대신 glyph: bell | lock 도 가능
+    - icon: githubactions        # 로고 대신 glyph: bell | lock | test 도 가능
       name: GitHub Actions
       sub: PR마다 자동 검사
 ```

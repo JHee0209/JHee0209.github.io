@@ -830,9 +830,11 @@ permalink: /about/
 .ab-cv-date.is-now { padding: 0.2rem 0.6rem; border-radius: 999px; background: #efeaff; color: #5b4ae0; font-size: 0.74rem; }
 
 .ab-cv-sub { margin: 1.1rem 0 0.5rem; padding-top: 1rem; border-top: 1px dashed #e4e0f3; color: #8a869a; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; }
-/* 학력 · 자격증 카드는 마우스를 올려도 움직이지 않는다 */
-.ab-card.ab-cv { transition: none; }
-.ab-card.ab-cv:hover { transform: none; box-shadow: 0 14px 38px rgba(60, 50, 130, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+/* 학력 · 자격증 · 관심 있는 분야 카드는 마우스를 올려도 반응하지 않는다 */
+.ab-card.ab-cv, .ab-card.ab-still { transition: none; }
+.ab-card.ab-cv:hover, .ab-card.ab-still:hover { transform: none; box-shadow: 0 14px 38px rgba(60, 50, 130, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.ab-still .ab-tag { transition: none; }
+.ab-still .ab-tag:hover { background: #f1eeff; color: #5b4ae0; transform: none; }
 @media (max-width: 860px) { .ab-career { grid-template-columns: 1fr; } }
 </style>
 
@@ -1026,7 +1028,7 @@ permalink: /about/
     <section class="ab-grid">
 
       <!-- 관심 있는 분야 -->
-      <div class="ab-card ab-rise d5">
+      <div class="ab-card ab-still ab-rise d5">
 
         <div class="ab-card-head">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

@@ -830,6 +830,9 @@ permalink: /about/
 .ab-cv-date.is-now { padding: 0.2rem 0.6rem; border-radius: 999px; background: #efeaff; color: #5b4ae0; font-size: 0.74rem; }
 
 .ab-cv-sub { margin: 1.1rem 0 0.5rem; padding-top: 1rem; border-top: 1px dashed #e4e0f3; color: #8a869a; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; }
+/* 학력 · 자격증 카드는 마우스를 올려도 움직이지 않는다 */
+.ab-card.ab-cv { transition: none; }
+.ab-card.ab-cv:hover { transform: none; box-shadow: 0 14px 38px rgba(60, 50, 130, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
 @media (max-width: 860px) { .ab-career { grid-template-columns: 1fr; } }
 </style>
 

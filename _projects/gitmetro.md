@@ -127,7 +127,7 @@ architecture:
     - id: auth
       title: GitHub 로그인
       did:
-        - OAuth 로그인에 state · PKCE(S256) 확인, 권한(scope)은 **하나도** 요청하지 않아 읽기만 가능
+        - OAuth 로그인에 state · PKCE(S256) 확인, 권한은 조직 멤버십 읽기(`read:org`) **하나만** 요청해 읽기만 가능
         - 토큰은 iron-session 암호화 쿠키(HttpOnly · Secure · SameSite=Strict)에만 두고 만료 전 자동 갱신
     - id: proxy
       title: 조회 대행과 한도 관리
@@ -148,12 +148,12 @@ metrics:
     label: 이슈 상태를 자동으로 판단
   - value: "3가지"
     label: 브랜치 · PR · 라벨로 진행 중을 자동 표시
-  - value: "권한 0개"
-    label: GitHub 로그인 때 요청하는 권한 — 읽기만 가능
+  - value: "권한 1개"
+    label: GitHub 로그인 때 요청하는 권한 — 조직 목록 읽기만
 highlights:
   - 담당자 한 명이 노선 하나, 이슈 하나가 역 하나인 노선도로 팀의 이슈를 보여 줌
   - 이슈 본문의 선행 이슈를 읽어 누가 누구를 기다리는지, 무엇부터 풀면 되는지 계산
-  - GitHub 로그인(OAuth · PKCE)으로 조회 한도 문제를 풀고, 권한은 하나도 요청하지 않음
+  - GitHub 로그인(OAuth · PKCE)으로 조회 한도 문제를 풀고, 권한은 조직 목록 읽기 하나만 요청
 gallery:
   - src: /assets/images/projects/gitmetro-dash.jpg
     caption: 담당자별 노선도 (예시 데이터)
@@ -226,9 +226,9 @@ GitHub는 로그인하지 않은 조회를 **공인 IP마다 시간당 60번**�
 | 볼 수 있는 저장소 | 공개 | 공개 | 토큰 권한에 따라 비공개까지 |
 | 토큰 위치 | 없음 | 서버의 암호화 쿠키 | 내 브라우저 |
 
-### 권한은 하나도 요청하지 않는다
+### 권한은 읽기 하나만 요청한다
 
-로그인할 때 권한(scope)을 하나도 요청하지 않아서, 로그인해도 공개 정보를 읽기만 하고 저장소 · 이슈 · PR을 바꿀 수 없다. 비공개 저장소를 보려면 `repo` 권한(쓰기 포함)이 필요해서, 대신 읽기 전용 개인 토큰을 넣는 방식을 따로 두었다.
+로그인할 때 권한은 조직 멤버십 읽기(`read:org`) 하나만 요청한다. 내가 속한 조직의 저장소를 목록에서 바로 고르기 위한 것이고, 로그인해도 저장소 · 이슈 · PR은 공개 정보를 읽기만 할 뿐 바꿀 수 없다. 비공개 저장소를 보려면 `repo` 권한(쓰기 포함)이 필요해서, 대신 읽기 전용 개인 토큰을 넣는 방식을 따로 두었다.
 
 - 로그인할 때 `state`와 PKCE(S256)를 확인하고, 돌아갈 주소는 이 사이트 안으로만 허용한다.
 - Access · Refresh Token은 iron-session으로 암호화한 `HttpOnly` · `Secure` · `SameSite=Strict` 쿠키에만 담는다. 브라우저 JavaScript는 토큰을 읽을 수 없다.

@@ -12,13 +12,13 @@ tint: "#F0EDFE"
 stack: [JavaScript, HTML, CSS, Node.js, Vercel Functions, GitHub OAuth, GitHub REST API, iron-session, Playwright]
 links:
   - label: 서비스 바로가기
-    url: https://gitmetro.vercel.app
+    url: https://issuro.vercel.app
     kind: live
   - label: 예시 노선도
     url: /projects/issuro/demo/
     kind: live
   - label: GitHub 저장소
-    url: https://github.com/JHee0209/GitMetro
+    url: https://github.com/JHee0209/IssuRO
     kind: code
 stack_flow:
   caption: GitHub로 로그인해 저장소를 고르면, 서버가 내 계정으로 이슈 · PR · 브랜치를 불러오고 화면이 담당자별 노선도로 그린다. 로그인하지 않아도 ?repo= 링크로 공개 저장소를 볼 수 있다.
@@ -58,7 +58,7 @@ stack_flow:
       sub: 단위 · API · 브라우저 테스트
 architecture:
   caption: 화면은 빌드 없는 정적 파일이고, GitHub 로그인과 조회 대행만 Vercel Functions가 맡는다. 로그인하지 않으면 브라우저가 GitHub를 직접 부른다.
-  repo: https://github.com/JHee0209/GitMetro
+  repo: https://github.com/JHee0209/IssuRO
   solo: true
   layers:
     - name: 사용자

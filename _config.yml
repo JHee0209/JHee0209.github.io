@@ -3,6 +3,7 @@ description: 정주희의 포트폴리오와 기술 블로그
 remote_theme: mmistakes/jekyll-theme-basically-basic@1.4.5
 baseurl: ""
 url: "https://jhee0209.github.io"
+timezone: Asia/Seoul   # 글 날짜 · 주소를 한국 시간 기준으로
 
 github_username: JHee0209
 author:

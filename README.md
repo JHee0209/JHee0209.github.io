@@ -163,7 +163,7 @@ architecture:
 - About의 **Skills** 목록: `_data/skills.yml` (직접 맡아 쓴 기술만)
 - 홈의 소개 문장, 타이핑 문구, 터미널 내용: `index.html`
 - 상단 메뉴 · 검색창 · 로고 · 파비콘 태그 · 눈동자 스크립트: `_layouts/default.html`
-- 로고 SVG: `_includes/zoohi-wordmark.html`(홈 손글씨 zoohi), `_includes/zoohi-symbol.html`(나머지 페이지의 웃는 oo)
+- 로고 SVG: `_includes/zoohi-wordmark.html`(모든 페이지 공통 손글씨 zoohi). 파비콘만 웃는 oo 모양이다
 - 파비콘: 루트의 `favicon.svg`가 원본이고, `favicon-16x16.png` · `favicon-32x32.png` · `favicon.ico` · `apple-touch-icon.png`는 이 SVG에서 만든 것이다. 바꾸면 `default.html`의 `?v=` 숫자를 올린다.
 - 포트폴리오 화면 스타일: `assets/css/portfolio.css`, Tech Blog 목록: `assets/css/tech-blog.css`
 

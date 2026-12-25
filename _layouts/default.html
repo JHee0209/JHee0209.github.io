@@ -48,8 +48,7 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
 
-    /* 로고: Home은 손글씨 zoohi's + portfolio, 나머지 페이지는 웃는 oo 심볼.
-       어느 페이지든 로고 칸 높이를 40px로 고정해 헤더 높이가 바뀌지 않게 한다 */
+    /* 로고: 모든 페이지 같은 손글씨 zoohi. 로고 칸 높이를 40px로 고정해 헤더 높이가 바뀌지 않게 한다 */
     .navbar-logo {
       display: inline-flex;
       align-items: center;
@@ -62,8 +61,7 @@
     .navbar-logo:focus-visible { outline: 2px solid #6935ED; outline-offset: 4px; }
     .navbar-logo svg { display: block; flex: none; overflow: visible; }
     .navbar-logo .zoohi-wordmark { width: 72px; height: auto; }
-    .navbar-logo.is-home { margin-left: 12px; }   /* 손글씨 로고만 살짝 오른쪽으로 */
-    .navbar-logo .zoohi-symbol { width: 40px; height: 40px; }
+    .navbar-logo { margin-left: 12px; }   /* 로고를 살짝 오른쪽으로 */
     .zoohi-pupil { transform-box: view-box; will-change: transform; }
 
     .navbar-right {
@@ -286,7 +284,7 @@
       .navbar-menu { gap: 0.9rem; }
       .top-navbar { padding: 0.6rem 1.25rem; }
       .navbar-logo .zoohi-wordmark { width: 65px; }
-      .navbar-logo.is-home { margin-left: 6px; }
+      .navbar-logo { margin-left: 6px; }
       .search-btn span { display: none; }
       .search-container { padding: 1.5rem 1.25rem 2rem; }
     }
@@ -301,11 +299,7 @@
 <div class="nav-wrap">
   <!-- 상단 네비바 -->
   <nav class="top-navbar">
-    {% if page.url == '/' %}
-    <a href="{{ '/' | relative_url }}" class="navbar-logo is-home" aria-label="zoohi's portfolio 홈">{% include zoohi-wordmark.html %}</a>
-    {% else %}
-    <a href="{{ '/' | relative_url }}" class="navbar-logo" aria-label="zoohi's portfolio 홈으로">{% include zoohi-symbol.html %}</a>
-    {% endif %}
+    <a href="{{ '/' | relative_url }}" class="navbar-logo" aria-label="zoohi's portfolio 홈으로">{% include zoohi-wordmark.html %}</a>
 
     <div class="navbar-right">
       <ul class="navbar-menu">

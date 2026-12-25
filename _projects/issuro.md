@@ -9,7 +9,7 @@ role: 기획 · 디자인 · 개발 (1인)
 thumbnail: /assets/images/projects/issuro-cover.jpg
 accent: "#5835ED"
 tint: "#F0EDFE"
-stack: [JavaScript, HTML, CSS, Node.js, Vercel Functions, GitHub OAuth, GitHub REST API, iron-session, Playwright]
+stack: [JavaScript, HTML, CSS, Node.js, Vercel Functions, GitHub App, GitHub REST API, iron-session, Playwright]
 links:
   - label: 서비스 바로가기
     url: https://issuro.vercel.app
@@ -21,7 +21,7 @@ links:
     url: https://github.com/JHee0209/IssuRO
     kind: code
 stack_flow:
-  caption: GitHub로 로그인해 저장소를 고르면, 서버가 내 계정으로 이슈 · PR · 브랜치를 불러오고 화면이 담당자별 노선도로 그린다. 로그인하지 않아도 ?repo= 링크로 공개 저장소를 볼 수 있다.
+  caption: GitHub로 로그인해 저장소를 고르면, 서버가 내 계정으로 이슈 · PR · 브랜치를 읽기 전용으로 불러오고 화면이 담당자별 노선도로 그린다. 로그인하지 않아도 ?repo= 링크로 공개 저장소를 볼 수 있다.
   nodes:
     - kind: 사용자
       en: User
@@ -45,9 +45,9 @@ stack_flow:
     - kind: 외부 API
       en: External
       icons: [github]
-      name: GitHub OAuth · REST API
+      name: GitHub App · REST API
       sub: 로그인 · 이슈 · PR · 브랜치 조회
-  links: [HTTPS, "/api (로그인 시)", "OAuth · REST API"]
+  links: [HTTPS, "/api (로그인 시)", "로그인 · REST API"]
   support_label: 보안 · 테스트
   support:
     - glyph: lock
@@ -98,20 +98,20 @@ architecture:
       nodes:
         - id: auth
           label: api/auth
-          note: 로그인 · callback · 로그아웃 (state · PKCE)
+          note: 로그인 · 저장소 연결 · 로그아웃 (state · PKCE)
         - id: proxy
           label: api/github
           note: 이슈 · 브랜치 · 저장소 · 조직 조회 대행
         - id: auth
           label: server/session
           note: 암호화 쿠키 · 토큰 자동 갱신
-      link: OAuth · REST API (If-None-Match)
+      link: 로그인 · REST API (If-None-Match)
     - name: 외부
       cols: 2
       nodes:
         - id: proxy
           label: GitHub
-          note: OAuth App · REST API
+          note: GitHub App · REST API
         - id: proxy
           label: 브라우저 저장소
           note: 불러온 결과 · 마감일 기억
@@ -124,7 +124,8 @@ architecture:
     - id: auth
       title: GitHub 로그인
       did:
-        - OAuth 로그인에 state · PKCE(S256) 확인, 권한은 조직 멤버십 읽기(`read:org`) **하나만** 요청
+        - GitHub App 로그인에 state · PKCE(S256) 확인, 권한은 이슈 · PR · 코드 **읽기만** 받고 사용자가 고른 저장소에만 적용
+        - 로그인 버튼 하나로 GitHub에서 조직 · 저장소 고르기까지 이어지는 흐름
         - 토큰은 iron-session 암호화 쿠키(HttpOnly · Secure · SameSite=Strict)에만 두고 만료 전 자동 갱신
     - id: proxy
       title: 조회 대행과 한도 관리
@@ -139,25 +140,25 @@ architecture:
     - id: test
       title: 테스트
       did:
-        - 모의 GitHub 서버로 단위 · API 테스트와 Playwright 브라우저 테스트 작성
+        - 모의 GitHub 서버로 단위 · API 테스트와 Playwright 브라우저 테스트 작성, PR마다 GitHub Actions로 자동 실행
 metrics:
   - value: "6가지"
     label: 이슈 상태를 자동으로 판단
   - value: "3가지"
     label: 브랜치 · PR · 라벨로 진행 중을 자동 표시
-  - value: "권한 1개"
-    label: GitHub 로그인 권한 — 조직 목록 읽기(read:org)만
+  - value: "읽기 전용"
+    label: 사용자가 고른 저장소만, 쓰기 권한 없이
 highlights:
   - 담당자 한 명이 노선 하나, 이슈 하나가 역 하나인 노선도로 팀의 이슈를 보여 줌
   - 이슈 본문의 선행 이슈를 읽어 누가 누구를 기다리는지, 무엇부터 풀면 되는지 계산
-  - GitHub 로그인(OAuth · PKCE)으로 조회 한도 문제를 풀고, 권한은 조직 목록 읽기(read:org) 하나만 요청
+  - GitHub App 로그인으로 조회 한도 문제를 풀고, 사용자가 고른 저장소만 비공개까지 읽기 전용으로 조회
 gallery:
   - src: /assets/images/projects/issuro-dash.jpg
     caption: 담당자별 노선도 (예시 데이터)
   - src: /assets/images/projects/issuro-brief.jpg
     caption: 지금 확인할 것 — 요약 카드 3개와 담당자 노선 순서
   - src: /assets/images/projects/issuro-start.jpg
-    caption: 승차권 모양의 첫 화면 — GitHub로 로그인하고 내 저장소를 고른다
+    caption: 승차권 모양의 첫 화면 — GitHub로 로그인하고 저장소를 고른다
 ---
 
 ## 어떤 서비스인가요
@@ -170,11 +171,11 @@ IssuRO(이슈로)는 GitHub 저장소를 고르면 이슈를 **지하철 노선�
 저장소 고르기 → 이슈 · PR · 브랜치 불러오기 → 선행 관계 읽기 → 담당자별 노선도
 ```
 
-이름은 Issue + Route + 路(길 로)에서 왔다. 처음에는 「이슈 노선도」라는 정적 웹 도구로 시작해, GitHub 로그인과 서버 함수를 더하면서 GitMetro를 거쳐 IssuRO가 됐다.
+이름은 Issue + Route + 路(길 로)에서 왔다. 처음에는 「이슈 노선도」라는 정적 웹 도구로 시작해, GitHub 로그인과 서버 함수를 더하면서 IssuRO가 됐다.
 
 ## 볼 수 있는 것
 
-- **첫 화면** — 아직 발급 전인 승차권 모양 카드에 GitHub 로그인 버튼 하나. 로그인하면 내 승차권으로 바뀌고 「내 저장소」 · 「조직 저장소」에서 골라 연다
+- **첫 화면** — 아직 발급 전인 승차권 모양 카드에 GitHub 로그인 버튼 하나. 처음 로그인하면 GitHub에서 조직과 저장소를 고르고, 돌아오면 그 저장소를 바로 열거나 계정 · 조직별 목록에서 골라 연다
 - **팀 현황** — 전체 이슈 수, 완료한 수, 남은 수와 진행률
 - **담당자별 노선도** — 완료 → 진행 중 → 바로 시작 → 기다리는 중 순서로 역이 놓이고, 다른 이슈가 가장 많이 기다리는 이슈(가장 큰 병목)는 이중 원으로 표시. 역에 마우스를 올리면 상태 · 진행 중으로 본 근거 · 기다리는 이슈를 말풍선으로 보여 주고, 로그인한 본인의 노선은 강조
 - **지금 확인할 것** — 가장 많이 기다리는 이슈 · 누가 먼저 끝내야 하나 · 이슈 정리, 요약 카드 3개
@@ -182,7 +183,7 @@ IssuRO(이슈로)는 GitHub 저장소를 고르면 이슈를 **지하철 노선�
 - **이슈 전체 보기** — 고른 이슈를 시작하기 전에 끝나야 하는 이슈를 단계별로
 - **이슈 정리** — 선행 번호를 못 찾은 이슈, 서로 기다리는 이슈, 담당자 없는 이슈, 선행보다 먼저 시작한 이슈를 모아 GitHub에서 바로 고치게 안내
 
-주소가 `?repo=owner/repo` 형태로 바뀌어서 그 링크를 보내면 팀원도 로그인 없이 같은 노선도를 본다. 마감일을 넣으면 D-day가 함께 보이고, 저장소마다 브라우저에 기억해 둔다.
+주소가 `?repo=owner/repo` 형태로 바뀌어서 그 링크를 보내면 팀원도 같은 노선도를 본다(공개 저장소는 로그인 없이). 마감일을 넣으면 D-day가 함께 보이고, 저장소마다 브라우저에 기억해 둔다.
 
 ## 어떻게 동작하나
 
@@ -222,28 +223,30 @@ GitHub는 로그인하지 않은 조회를 **공인 IP마다 시간당 60번**�
 |---|---|---|
 | 조회 한도 | 공인 IP마다 시간당 60번 | 내 계정 한도 (시간당 5,000번) |
 | 조회 경로 | 브라우저 → GitHub | 브라우저 → 서버 → GitHub |
-| 저장소 고르기 | `?repo=` 링크 | 내 저장소 · 조직 저장소 목록 |
+| 볼 수 있는 저장소 | 공개 저장소 (`?repo=` 링크) | 공개 저장소 + 연결한 계정 · 조직에서 고른 비공개 저장소 |
 | 토큰 위치 | 없음 | 서버의 암호화 쿠키 |
 
-### 권한은 조직 목록 읽기 하나만 요청한다
+### 사용자가 고른 저장소만 읽는다
 
-로그인할 때 권한(scope)은 조직 멤버십 읽기(`read:org`) **하나만** 요청한다. 내가 속한 조직(비공개 멤버십 포함)을 목록에 보여 주는 데만 쓰고, 저장소 · 이슈 · PR은 공개 정보를 읽기만 할 뿐 아무것도 바꿀 수 없다. 비공개 저장소를 읽으려면 쓰기까지 포함된 `repo` 권한이 필요해서, 일부러 요청하지 않았다.
+처음에는 OAuth App으로 만들었다. 그런데 OAuth App으로 비공개 저장소를 읽으려면 쓰기까지 포함된 `repo` 권한이 필요하고, 조직이 앱 접근을 제한해 두면 저장소 목록에 조직이 나오지 않았다.
+
+그래서 **GitHub App**으로 바꿨다. 사용자가 GitHub 화면에서 조직과 저장소를 직접 고르고, IssuRO는 그 저장소의 이슈 · PR · 코드 정보를 **읽기만** 한다. 비공개 저장소도 볼 수 있지만 아무것도 바꿀 수 없다. 조직마다 처음 한 번만 연결하면 같은 조직 팀원은 로그인만 하면 되고, 각자 GitHub에서 볼 수 있는 저장소만 보인다.
 
 - 로그인할 때 `state`와 PKCE(S256)를 확인하고, 돌아갈 주소는 이 사이트 안으로만 허용한다.
 - Access · Refresh Token은 iron-session으로 암호화한 `HttpOnly` · `Secure` · `SameSite=Strict` 쿠키에만 담는다. 브라우저 JavaScript는 토큰을 읽을 수 없다.
 - 토큰이 만료되기 전에 서버가 Refresh Token으로 갱신한다. 같은 브라우저의 요청이 동시에 갱신을 시도하지 않도록 순서를 맞췄다.
-- 서버가 대신 부르는 GitHub 주소는 이슈 · 브랜치 · 내 저장소 · 내 조직 · 조직 저장소 다섯 가지만 허용하고, owner · repo · 조직 이름 · page 값과 요청 출처를 검사한다.
+- 서버가 대신 부르는 GitHub 주소는 이슈 · 브랜치 · 저장소 · 조직 · 연결한 곳 목록처럼 정해 둔 조회만 허용하고, owner · repo · 조직 이름 · page 값과 요청 출처를 검사한다.
 
 ### 한도를 아끼는 장치
 
 - 같은 저장소를 30초 안에 다시 불러오지 않는다.
 - 바뀐 게 없으면 `If-None-Match`(ETag)로 물어봐서, 로그인 상태의 304 응답은 한도를 쓰지 않는다.
 - 노선도를 열면 저장해 둔 결과를 먼저 보여 주고, 마지막으로 불러온 지 30분이 지났을 때만 자동으로 다시 불러온다.
-- 화면 위쪽에 남은 조회 횟수와 초기화 시각(한국 시간)을 보여 준다.
+- 프로필 메뉴에 남은 조회 횟수와 초기화 시각(한국 시간)을 보여 준다.
 
 ### 테스트
 
-모의 GitHub 서버를 만들어 실제 GitHub를 부르지 않고 시험한다. 선행 관계 · 상태 판단 단위 테스트, 로그인 · 토큰 갱신 · 조회 대행 API 테스트, Playwright 브라우저 테스트를 두었다.
+모의 GitHub 서버를 만들어 실제 GitHub를 부르지 않고 시험한다. 선행 관계 · 상태 판단 단위 테스트, 로그인 · 토큰 갱신 · 조회 대행 API 테스트, Playwright 브라우저 테스트를 두었다. PR을 올리면 GitHub Actions가 모두 자동으로 돌린다.
 
 ## 이슈를 쓰는 규칙까지 함께
 

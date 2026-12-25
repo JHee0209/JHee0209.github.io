@@ -34,7 +34,7 @@
 | 주소 | 내용 | 파일 |
 |---|---|---|
 | `/` | 홈 (소개 · 최근 프로젝트 3개 · 최근 글) | `index.html` |
-| `/projects/` | 프로젝트 목록 (팀 / 개인 탭, `/projects/#personal`은 개인 탭) | `projects.html` |
+| `/projects/` | 프로젝트 목록 (전체 / 팀 / 개인 필터 · 검색 · 3열 카드 · 3개씩 페이지, 상태는 `?type=team&q=…&page=2`로 주소에 남음) | `projects.html` · `_includes/project-item.html` · `assets/css/projects.css` |
 | `/projects/이름/` | 프로젝트 상세 | `_projects/이름.md` |
 | `/blog/` | Tech Blog 목록 (프로젝트 필터 · 검색 · 2열 카드) | `blog.md` · `_layouts/blog.html` |
 | 글 주소 `/YYYY/MM/DD/제목.html` | 글 (맨 위 요약 · 오른쪽 목차 · 이 글의 프로젝트 카드) | `_posts/` · `_layouts/post.html` |
@@ -162,8 +162,9 @@ architecture:
 
 - About의 **Skills** 목록: `_data/skills.yml` (직접 맡아 쓴 기술만)
 - 홈의 소개 문장, 타이핑 문구, 터미널 내용: `index.html`
-- 상단 메뉴 · 검색창 · 로고 · 파비콘 태그 · 눈동자 스크립트: `_layouts/default.html`
-- 로고 SVG: `_includes/zoohi-wordmark.html`(모든 페이지 공통 손글씨 zoohi). 파비콘만 웃는 oo 모양이다
+- 상단 메뉴 · 로고 · 파비콘 태그 · 눈동자 스크립트: `_layouts/default.html` (사이트 전체 검색은 뺐다. `/search/`는 Tech Blog로 이동)
+- Projects 제목 옆 손글씨 「zoohi's lab」: `_includes/zoohi-lab.html` (원본 SVG는 `assets/images/brand/`)
+- 로고 SVG: `_includes/zoohi-wordmark.html`(모든 페이지 공통 손글씨 zoohi, 원본 `assets/images/brand/zoohi-logo.svg`). 파비콘만 웃는 oo 모양이다
 - 파비콘: 루트의 `favicon.svg`가 원본이고, `favicon-16x16.png` · `favicon-32x32.png` · `favicon.ico` · `apple-touch-icon.png`는 이 SVG에서 만든 것이다. 바꾸면 `default.html`의 `?v=` 숫자를 올린다.
 - 포트폴리오 화면 스타일: `assets/css/portfolio.css`, Tech Blog 목록: `assets/css/tech-blog.css`
 

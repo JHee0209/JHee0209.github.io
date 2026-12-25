@@ -40,8 +40,9 @@
     .top-navbar {
       position: relative;
       background: #fff;
-      border-bottom: 1px solid #e5e5e5;
-      padding: 0.75rem 2rem;
+      border-bottom: 1px solid #ecebf5;
+      /* 본문과 같은 1200px 폭에 로고 · 메뉴를 맞춘다 (높이 80px) */
+      padding: 17px max(6vw, calc((100% - 1200px) / 2));
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -52,7 +53,7 @@
     .navbar-logo {
       display: inline-flex;
       align-items: center;
-      height: 40px;
+      height: 46px;
       color: #222;
       text-decoration: none;
       white-space: nowrap;
@@ -60,9 +61,8 @@
     }
     .navbar-logo:focus-visible { outline: 2px solid #6935ED; outline-offset: 4px; }
     .navbar-logo svg { display: block; flex: none; overflow: visible; }
-    .navbar-logo .zoohi-wordmark { width: 72px; height: auto; }
-    .navbar-logo { margin-left: 12px; }   /* 로고를 살짝 오른쪽으로 */
-    .zoohi-pupil { transform-box: view-box; will-change: transform; }
+    .navbar-logo .zoohi-wordmark { width: 102px; height: auto; }
+    .navbar-logo .pupil { will-change: transform; }
 
     .navbar-right {
       display: flex;
@@ -80,213 +80,60 @@
     }
 
     .navbar-menu a {
-      color: #333;
+      position: relative;
+      color: #171622;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 15px;
+      font-weight: 600;
       transition: color 0.2s;
     }
 
     .navbar-menu a:hover,
     .navbar-menu a.is-active {
-      color: #4a3aff;
+      color: #643beb;
     }
 
-    .navbar-menu a.is-active {
-      font-weight: 600;
+    /* 지금 페이지: 헤더 아래 선에 닿는 보라색 밑줄 (넓은 화면) */
+    @media (min-width: 861px) {
+      .navbar-menu a.is-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -29px;
+        height: 2px;
+        background: currentColor;
+      }
     }
 
     @media (max-width: 1024px) {
       .navbar-right, .navbar-menu { gap: 1.4rem; }
     }
 
+    /* 좁은 화면: 로고와 메뉴 · 돋보기를 한 줄에 (높이 약 66px) */
     @media (max-width: 860px) {
-      .top-navbar { flex-wrap: wrap; row-gap: 0.6rem; }
-      .navbar-right { width: 100%; justify-content: space-between; }
-      .navbar-menu { gap: 1rem; overflow-x: auto; scrollbar-width: none; }
-      .navbar-menu a { font-size: 0.88rem; white-space: nowrap; }
+      .top-navbar { padding-top: 10px; padding-bottom: 10px; }
+      .navbar-right { gap: 10px; }
+      .navbar-menu { gap: 14px; }
+      .navbar-menu a { font-size: 13px; white-space: nowrap; }
     }
 
-    .search-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: #f6f6f9;
-      color: #6b6b7b;
-      border: 1px solid #e6e6ef;
-      border-radius: 999px;
-      padding: 0.45rem 1rem;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.85rem;
-      line-height: 1;
-      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-btn:hover,
-    .search-btn:focus-visible {
-      background: #fff;
-      border-color: #4a3aff;
-      color: #4a3aff;
-      box-shadow: 0 2px 10px rgba(74, 58, 255, 0.14);
-      outline: none;
-    }
-
-    .search-btn .btn-icon {
-      flex: none;
-      width: 15px;
-      height: 15px;
-    }
-
-    .search-btn .icon-close { display: none; }
-    .search-btn.is-open .icon-search { display: none; }
-    .search-btn.is-open .icon-close { display: block; }
-
-    /* ===== 드롭다운 검색 섹션 ===== */
-    .search-dropdown {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-bottom: 1px solid #ececf1;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transition: max-height 0.35s ease, opacity 0.25s ease;
-    }
-
-    .search-dropdown.open {
-      max-height: 80vh;
-      opacity: 1;
-      pointer-events: auto;
-      box-shadow: 0 14px 30px rgba(20, 20, 40, 0.08);
-    }
-
-    .search-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem 2rem 2.5rem;
-    }
-
-    .search-input-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: #f6f6f9;
-      border: 1px solid #e6e6ef;
-      border-radius: 14px;
-      padding: 0.55rem 1rem;
-      margin-bottom: 2rem;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .search-input-wrapper:focus-within {
-      background: #fff;
-      border-color: #4a3aff;
-      box-shadow: 0 0 0 3px rgba(74, 58, 255, 0.12);
-    }
-
-    .search-input-wrapper .search-icon {
-      flex: none;
-      width: 18px;
-      height: 18px;
-      color: #9a9aa8;
-    }
-
-    .search-input-wrapper input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 1rem;
-      font-family: inherit;
-      color: #222;
-      padding: 0.35rem 0;
-    }
-
-    .search-input-wrapper input::placeholder {
-      color: #9a9aa8;
-    }
-
-    .search-input-wrapper .close-btn {
-      flex: none;
-      display: flex;
-      align-items: center;
-      background: none;
-      border: none;
-      padding: 0.25rem;
-      cursor: pointer;
-      color: #b4b4c0;
-      transition: color 0.2s;
-    }
-
-    .search-input-wrapper .close-btn:hover {
-      color: #4a3aff;
-    }
-
-    .search-cols {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 2rem;
-    }
-
-    .search-col-title {
-      margin: 0 0 0.6rem;
-      color: #9a9aa8;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-
-    .search-list { list-style: none; margin: 0; padding: 0; }
-    .search-cols[hidden], .search-list[hidden] { display: none; }
-    .search-cols.is-single { grid-template-columns: 1fr; }
-
-    .search-list a {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.6rem 0.7rem;
-      border-radius: 10px;
-      color: #222;
-      text-decoration: none;
-      transition: background 0.15s;
-    }
-
-    .search-list a:hover,
-    .search-list a.is-focus { background: #f4f3fb; }
-
-    .search-list .s-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, #4a3aff); }
-    .search-list .s-title { flex: 1; min-width: 0; font-size: 0.92rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .search-list .s-meta { flex: none; color: #9a9aa8; font-size: 0.75rem; }
-    .search-list mark { background: #e8e5ff; color: #4a3aff; border-radius: 3px; padding: 0 1px; }
-
-    .search-hint { margin-top: 1rem; color: #9a9aa8; font-size: 0.78rem; }
-    .search-hint kbd { padding: 0.05rem 0.35rem; border: 1px solid #e6e6ef; border-radius: 4px; background: #f6f6f9; font-family: inherit; font-size: 0.72rem; }
-
-    @media (max-width: 700px) { .search-cols { grid-template-columns: 1fr; gap: 1.2rem; } }
-
-    .search-empty {
-      display: none;
-      font-size: 0.875rem;
-      color: #9a9aa8;
-      margin-top: 1rem;
-    }
-
-    .search-empty.show {
-      display: block;
-    }
 
     @media (max-width: 600px) {
-      .navbar-right { gap: 1rem; }
-      .navbar-menu { gap: 0.9rem; }
-      .top-navbar { padding: 0.6rem 1.25rem; }
-      .navbar-logo .zoohi-wordmark { width: 65px; }
-      .navbar-logo { margin-left: 6px; }
-      .search-btn span { display: none; }
-      .search-container { padding: 1.5rem 1.25rem 2rem; }
+      .navbar-right { gap: 6px; }
+      .navbar-menu { gap: 11px; }
+      .navbar-menu a { font-size: 12.5px; }
+      .top-navbar { padding: 10px 5vw; }
+      .navbar-logo { height: 40px; }
+      .navbar-logo .zoohi-wordmark { width: 70px; }
+    }
+
+    @media (max-width: 380px) {
+      .top-navbar { padding: 10px 4vw; gap: 10px; }
+      .navbar-logo .zoohi-wordmark { width: 62px; }
+      .navbar-menu { gap: 9px; }
+      .navbar-menu a { font-size: 12px; }
+      .navbar-right { gap: 2px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -308,156 +155,14 @@
         <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.url == '/tags/' %} class="is-active"{% endif %}>Tech Blog</a></li>
         <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="is-active"{% endif %}>About</a></li>
       </ul>
-      <button class="search-btn" id="searchBtn" aria-expanded="false" aria-controls="searchDropdown">
-        <svg class="btn-icon icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
-        </svg>
-        <svg class="btn-icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-        </svg>
-        <span id="searchBtnLabel">Search</span>
-      </button>
     </div>
   </nav>
 
-  <!-- 드롭다운 검색 섹션 -->
-  <div class="search-dropdown" id="searchDropdown">
-    <div class="search-container">
-      <div class="search-input-wrapper">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
-        </svg>
-        <input type="text" id="searchInput" placeholder="글 제목이나 프로젝트를 검색하세요." aria-label="사이트 검색">
-        <button class="close-btn" id="closeBtn" aria-label="검색 닫기">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <!-- 입력 전: 최근 글 · 프로젝트 바로가기 -->
-      <div class="search-cols{% if site.posts.size == 0 %} is-single{% endif %}" id="searchDefault">
-        {% if site.posts.size > 0 %}
-        <div>
-          <p class="search-col-title">최근 글</p>
-          <ul class="search-list">
-            {% for post in site.posts limit: 4 %}
-            {% assign a = site.projects | where: "title", post.project | first %}
-            <li><a href="{{ post.url | relative_url }}" style="--c: {{ a.accent | default: '#4a3aff' }};"><span class="s-dot"></span><span class="s-title">{{ post.title }}</span><span class="s-meta">{{ a.title }}</span></a></li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endif %}
-        <div>
-          <p class="search-col-title">프로젝트</p>
-          <ul class="search-list">
-            {% assign search_projects = site.projects | sort: "start" | reverse %}
-            {% for p in search_projects %}
-            <li><a href="{{ p.url | relative_url }}" style="--c: {{ p.accent | default: '#4a3aff' }};"><span class="s-dot"></span><span class="s-title">{{ p.title }}</span><span class="s-meta">{% if p.type == 'personal' %}개인{% else %}팀{% endif %}</span></a></li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-
-      <!-- 입력 중: 실시간 검색 결과 -->
-      <ul class="search-list" id="searchResults" hidden></ul>
-      <p class="search-empty" id="searchEmpty">찾는 글이나 프로젝트가 없어요.</p>
-      <p class="search-hint"><kbd>Enter</kbd> 를 누르면 프로젝트와 글 본문까지 검색해요.</p>
-    </div>
-  </div>
 </div>
 
 {{ content }}
 
-<script>
-(function () {
-  var searchBtn = document.getElementById('searchBtn');
-  var closeBtn = document.getElementById('closeBtn');
-  var dropdown = document.getElementById('searchDropdown');
-  var input = document.getElementById('searchInput');
-  var empty = document.getElementById('searchEmpty');
-  var label = document.getElementById('searchBtnLabel');
-  var defaults = document.getElementById('searchDefault');
-  var results = document.getElementById('searchResults');
-  var searchUrl = "{{ '/search/' | relative_url }}";
 
-  // 검색 대상: 글 제목 · 영역 · 태그, 프로젝트 이름 · 요약
-  var ITEMS = [
-    {% for post in site.posts %}{% assign a = site.projects | where: "title", post.project | first %}{ t: {{ post.title | jsonify }}, u: {{ post.url | relative_url | jsonify }}, m: {{ a.title | default: "글" | jsonify }}, c: {{ a.accent | default: "#4a3aff" | jsonify }}, k: {{ post.tags | join: " " | append: " " | append: a.title | downcase | jsonify }} },
-    {% endfor %}{% for p in site.projects %}{ t: {{ p.title | jsonify }}, u: {{ p.url | relative_url | jsonify }}, m: "프로젝트", c: {{ p.accent | default: "#4a3aff" | jsonify }}, k: {{ p.summary | append: " " | append: p.role | downcase | jsonify }} }{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  ];
-
-  function esc(s) { return s.replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
-  function highlight(text, q) {
-    var i = text.toLowerCase().indexOf(q);
-    if (i < 0) return esc(text);
-    return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
-  }
-
-  function render() {
-    var q = input.value.trim().toLowerCase();
-    if (!q) {
-      defaults.hidden = false;
-      results.hidden = true;
-      empty.classList.remove('show');
-      return;
-    }
-    var hits = ITEMS.filter(function (it) {
-      return it.t.toLowerCase().indexOf(q) !== -1 || it.k.indexOf(q) !== -1;
-    }).slice(0, 8);
-    results.innerHTML = hits.map(function (it) {
-      return '<li><a href="' + it.u + '" style="--c:' + it.c + '"><span class="s-dot"></span><span class="s-title">' +
-        highlight(it.t, q) + '</span><span class="s-meta">' + esc(it.m) + '</span></a></li>';
-    }).join('');
-    defaults.hidden = true;
-    results.hidden = hits.length === 0;
-    empty.classList.toggle('show', hits.length === 0);
-  }
-
-  function open() {
-    dropdown.classList.add('open');
-    searchBtn.classList.add('is-open');
-    searchBtn.setAttribute('aria-expanded', 'true');
-    label.textContent = 'Close';
-    input.focus();
-  }
-
-  function close() {
-    dropdown.classList.remove('open');
-    searchBtn.classList.remove('is-open');
-    searchBtn.setAttribute('aria-expanded', 'false');
-    label.textContent = 'Search';
-  }
-
-  function submit() {
-    var query = input.value.trim();
-    if (!query) return;
-    window.location.href = searchUrl + '?q=' + encodeURIComponent(query);
-  }
-
-  searchBtn.addEventListener('click', function () {
-    dropdown.classList.contains('open') ? close() : open();
-  });
-  closeBtn.addEventListener('click', close);
-  input.addEventListener('input', render);
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') submit();
-    if (e.key === 'Escape') { close(); searchBtn.focus(); }
-  });
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.nav-wrap')) close();
-  });
-})();
-</script>
 
 
 <script>
@@ -465,14 +170,14 @@
 (function () {
   if (window.__zoohiEyes) return;            // 중복 등록 방지
   window.__zoohiEyes = true;
-  var pupils = Array.prototype.slice.call(document.querySelectorAll('.zoohi-pupil'));
+  var pupils = Array.prototype.slice.call(document.querySelectorAll('.navbar-logo .pupil'));
   if (!pupils.length) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var eyes = pupils.map(function (el) {
-    var svg = el.ownerSVGElement;
-    // 최대 이동 거리(SVG 좌표). 눈동자 반지름 + 이동 거리 < 눈 안쪽 반지름이라 테두리 밖으로 나가지 않는다
-    return { el: el, svg: svg, cx: el.cx.baseVal.value, cy: el.cy.baseVal.value,
-             max: svg.classList.contains('zoohi-wordmark') ? 6.1 : 2.6, x: 0, y: 0, tx: 0, ty: 0 };
+    // 눈동자는 눈 그룹(<g transform="translate(...)">)의 가운데(0, 0)에 있다.
+    // 최대 이동 거리 = 눈 반지름(data-r) × 0.46 → 눈동자 반지름을 더해도 눈 테두리 안쪽에 머문다
+    return { el: el, box: el.parentNode, cx: el.cx.baseVal.value, cy: el.cy.baseVal.value,
+             max: 0.46 * (parseFloat(el.getAttribute('data-r')) || 14.5), x: 0, y: 0, tx: 0, ty: 0 };
   });
   var pointer = null, raf = 0, last = 0;
 
@@ -480,7 +185,7 @@
     eyes.forEach(function (e) {
       e.tx = 0; e.ty = 0;
       if (!pointer) return;
-      var m = e.svg.getScreenCTM();
+      var m = e.box.getScreenCTM();
       if (!m) return;
       // SVG 좌표 → 화면 좌표 (스크롤 · 창 크기와 상관없이 지금 위치)
       var sx = m.a * e.cx + m.c * e.cy + m.e;

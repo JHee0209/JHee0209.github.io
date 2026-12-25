@@ -7,6 +7,7 @@ summary: 기숙사 공용 세탁기의 헛걸음과 순서 다툼을 원격 줄�
 period: 2026.09.11 – 09.21
 team: 2BA · 4명
 role: 프로젝트 통합 · 백엔드(인증 · 알림)
+logo: /assets/images/projects/logos/washed.png
 thumbnail: /assets/images/projects/washed-cover.jpg
 accent: "#2F63B8"
 tint: "#EAF1FB"

@@ -6,7 +6,7 @@
   </div>
   <div class="pc-body">
     <p class="pc-period"><span class="pc-type">{% if p.type == 'personal' %}개인{% else %}팀{% endif %}</span>{{ p.period }}{% if p.team %} · {{ p.team }}{% endif %}</p>
-    <h3 class="pc-title">{{ p.title }}</h3>
+    <h3 class="pc-title">{% if p.logo %}<img class="pc-logo" src="{{ p.logo | relative_url }}" alt="" aria-hidden="true">{% endif %}{{ p.title }}</h3>
     <p class="pc-summary">{{ p.summary }}</p>
     <p class="pc-role"><span>내 역할</span>{{ p.role }}</p>
     {% if include.detailed and p.highlights %}

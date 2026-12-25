@@ -7,6 +7,7 @@ summary: 팀 레포의 이슈·PR·회의·도움 요청을 3D 우주정거장 �
 period: 2026.11.02 – 11.12
 team: 삼도류 · 4명
 role: 프론트엔드 — 데이터 계층 · 진입 화면 · HUD
+logo: /assets/images/projects/logos/gravit.svg
 thumbnail: /assets/images/projects/gravit-cover.jpg
 accent: "#7B6CF6"
 tint: "#EFEDFF"

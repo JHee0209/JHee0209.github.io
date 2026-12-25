@@ -7,6 +7,7 @@ summary: 한 골목의 가게들이 함께 쓰는 예약 CRM. 예약한 손님�
 period: 2026.11.20 – 12.09
 team: 퇴근하겠어 · 5명
 role: 백엔드 — 코스 추천 · 쿠폰 · 시드 데이터 · API 계약
+logo: /assets/images/projects/logos/locori.png
 thumbnail: /assets/images/projects/locori-cover.jpg
 accent: "#9B5DE5"
 tint: "#F6F0FD"

@@ -1063,3 +1063,8 @@
   .ax-tabs { width: 100%; }
   .ax-tabs button { flex: 1; padding: 0.55rem 0.4rem; }
 }
+
+/* 프로젝트 이름 앞 로고 (Front Matter `logo:`) */
+.pj-title:has(.pj-logo), .pc-title:has(.pc-logo) { display: flex; align-items: center; }
+.pj-logo { width: 0.92em; height: 0.92em; margin-right: 0.28em; flex: none; object-fit: contain; }
+.pc-logo { width: 1.15em; height: 1.15em; margin-right: 0.4em; flex: none; object-fit: contain; }

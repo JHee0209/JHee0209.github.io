@@ -20,7 +20,7 @@ layout: default
       <div class="pj-hero-text pf-rise">
         <a class="pj-back" href="{{ '/projects/' | relative_url }}">&larr; 모든 프로젝트</a>
         <p class="pj-kicker">{% if page.type == 'personal' %}PERSONAL{% else %}TEAM{% endif %} PROJECT · {{ page.period }}</p>
-        <h1 class="pj-title">{{ page.title }}</h1>
+        <h1 class="pj-title">{% if page.logo %}<img class="pj-logo" src="{{ page.logo | relative_url }}" alt="" aria-hidden="true">{% endif %}{{ page.title }}</h1>
         <p class="pj-summary">{{ page.summary }}</p>
 
         <dl class="pj-meta">

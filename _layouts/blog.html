@@ -42,8 +42,6 @@ layout: default
     {% for post in site.posts %}
     {% assign pj = site.projects | where: "title", post.project | first %}
     {% assign pcolor = pj.blog_color | default: pj.accent | default: '#6935ED' %}
-    {% assign words = post.content | strip_html | number_of_words %}
-    {% assign mins = words | divided_by: 230 | floor | plus: 1 %}
     {% assign tagtext = post.tags | join: ' ' %}
     <li class="tb-item" data-pj="{{ post.project }}" data-q="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.topic | append: ' ' | append: tagtext | downcase | escape }}" style="--c: {{ pcolor }};">
       <a href="{{ post.url | relative_url }}">
@@ -57,7 +55,7 @@ layout: default
         <p class="tb-cat">{% if pj %}<b>{{ pj.title }}</b>{% endif %}{% if pj and post.topic %}<i aria-hidden="true">/</i>{% endif %}{% if post.topic %}<span>{{ post.topic }}</span>{% endif %}</p>
         <h2>{{ post.title | escape | replace: " — ", "<br>" }}</h2>
         <p class="tb-desc">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}</p>
-        <p class="tb-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time><i aria-hidden="true"></i>{{ mins }}분 읽기</p>
+        <p class="tb-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time></p>
       </a>
     </li>
     {% endfor %}

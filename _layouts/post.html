@@ -2,8 +2,6 @@
 layout: default
 ---
 {% assign pj = site.projects | where: "title", page.project | first %}
-{% assign words = content | strip_html | number_of_words %}
-{% assign mins = words | divided_by: 230 | floor | plus: 1 %}
 <style>
 /* =========================================================
    글 페이지 — 유명 기술 블로그(토스 · 배민 · 카카오) 형식
@@ -307,7 +305,7 @@ layout: default
         {% endif %}
         <h1 class="tp-title">{{ page.title }}</h1>
         {% if page.description %}<p class="tp-desc">{{ page.description }}</p>{% endif %}
-        <p class="tp-meta"><b>{{ page.author | default: site.author.name }}</b><i></i><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time><i></i><span>{{ mins }}분 읽기</span></p>
+        <p class="tp-meta"><b>{{ page.author | default: site.author.name }}</b><i></i><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
       </header>
 
       {% if page.summary %}

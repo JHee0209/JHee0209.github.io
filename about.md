@@ -699,51 +699,46 @@ permalink: /about/
 }
 
 /* =========================================================
-   GitHub
+   연락처 · 이력서
    ========================================================= */
 
-.ab-github {
+.ab-contact {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 1.5rem;
   margin-top: 1.1rem;
-  padding: 1.2rem 1.5rem;
+  padding: 1.5rem 1.6rem;
   border-radius: 20px;
   background: linear-gradient(120deg, #4a3aff, #7b6cf6);
   color: #fff;
   box-shadow: 0 16px 36px rgba(74, 58, 255, 0.25);
-  text-decoration: none;
-  transition: transform 0.24s ease, box-shadow 0.24s ease;
 }
-
-.ab-github:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 44px rgba(74, 58, 255, 0.32);
-}
-
-.ab-gh-icon {
-  flex: none;
-  width: 46px;
-  height: 46px;
+.ab-ct-text h2 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.ab-ct-text p { margin: 0.25rem 0 0; font-size: 0.88rem; opacity: 0.9; word-break: keep-all; }
+.ab-ct-links { display: flex; gap: 0.6rem; }
+.ab-ct-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1.1rem;
   border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
 }
-
-.ab-gh-icon svg { width: 24px; height: 24px; }
-
-.ab-gh-text { display: flex; flex-direction: column; }
-.ab-gh-name { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
-.ab-gh-desc { margin-top: 0.15rem; font-size: 0.85rem; opacity: 0.85; line-height: 1.4; }
-
-.ab-gh-arrow {
-  margin-left: auto;
-  font-size: 1.3rem;
-  transition: transform 0.24s ease;
+.ab-ct-links a:hover { background: #fff; color: #5140e6; }
+.ab-ct-links a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ab-ct-links svg { flex: none; width: 22px; height: 22px; }
+.ab-ct-links b { display: block; font-size: 0.92rem; line-height: 1.3; }
+.ab-ct-links small { display: block; margin-top: 0.1rem; font-size: 0.76rem; opacity: 0.9; }
+.ab-step-link { display: table; margin-top: 0.15rem; color: #5b4ae0; font-size: 0.8rem; font-weight: 600; text-decoration: none; }
+.ab-step-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) {
+  .ab-contact { flex-direction: column; align-items: stretch; }
+  .ab-ct-links { flex-direction: column; }
 }
-
-.ab-github:hover .ab-gh-arrow { transform: translateX(4px); }
 
 /* =========================================================
    맨 아래 문장
@@ -1067,7 +1062,7 @@ permalink: /about/
 
           <div class="ab-step now">
             <span class="ab-step-title">부트캠프 수강</span>
-            <span class="ab-step-desc">실력 있는 개발자로 한 걸음 더</span>
+            <a class="ab-step-link" href="https://jhee0209.github.io/my-blog/" target="_blank" rel="noopener">배운 내용을 정리한 공부 블로그 ↗</a>
           </div>
 
           <div class="ab-step">
@@ -1116,15 +1111,18 @@ permalink: /about/
     </section>
 
 
-    <!-- ============ GitHub ============ -->
-    <a class="ab-github ab-rise d7" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">
-      <span class="ab-gh-icon">{% include icon-github.html %}</span>
-      <span class="ab-gh-text">
-        <span class="ab-gh-name">{{ site.github_username }}</span>
-        <span class="ab-gh-desc">GitHub에서 코드와 작업 기록을 볼 수 있습니다</span>
-      </span>
-      <span class="ab-gh-arrow">&rarr;</span>
-    </a>
+    <!-- ============ 연락처 · 이력서 ============ -->
+    <section class="ab-contact ab-rise d7" aria-labelledby="abContact">
+      <div class="ab-ct-text">
+        <h2 id="abContact">Contact</h2>
+        <p>궁금한 점이 있다면 편하게 연락해 주세요.</p>
+      </div>
+      <div class="ab-ct-links">
+        <a href="mailto:dodyo0293@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7.5l8 6 8-6"></path></svg><span><b>Email</b><small>dodyo0293@gmail.com</small></span></a>
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">{% include icon-github.html %}<span><b>GitHub</b><small>{{ site.github_username }}</small></span></a>
+        <a href="{{ '/assets/files/resume-jeong-juhee.pdf' | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg><span><b>이력서</b><small>PDF로 보기</small></span></a>
+      </div>
+    </section>
 
 
     <!-- ============ 맨 아래 문장 ============ -->

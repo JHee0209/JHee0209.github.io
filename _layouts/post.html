@@ -40,7 +40,7 @@ layout: default
 .tp-toc { display: none; }
 /* 넓은 화면: 오른쪽에 붙어 스크롤해도 그 자리에 남는다 */
 @media (min-width: 1024px) {
-  .tp-toc { display: block; position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 116px); overflow-y: auto; overscroll-behavior: contain;
+  .tp-toc { display: block; position: sticky; top: 92px; align-self: start; max-height: calc(100vh / var(--z, 1) - 116px); overflow-y: auto; overscroll-behavior: contain;
     padding-left: 1.1rem; border-left: 1px solid var(--line); scrollbar-width: thin; }
 }
 .tp-toc p, .tp-sheet p { margin: 0 0 0.7rem; color: var(--ink); font-size: 0.82rem; font-weight: 800; }

@@ -34,10 +34,15 @@
 /* ---- 카드 목록 ---- */
 .pj-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 26px; row-gap: 0; margin: 0; padding: 0; list-style: none; }
 .pj-list[hidden] { display: none; }
-.pj-item { display: grid; grid-row: span 8; grid-template-rows: subgrid; align-items: start; min-width: 0; }
+/* 프로젝트마다 테두리가 있는 카드 하나. 사진은 카드 위쪽에 꽉 차고 글은 안쪽 여백 22px */
+.pj-item { display: grid; grid-row: span 8; grid-template-rows: subgrid; align-items: start; min-width: 0; overflow: hidden;
+  padding-bottom: 22px; border: 1px solid #e1deec; border-radius: 18px; background: #fff; box-shadow: 0 4px 16px rgba(45, 35, 95, .06);
+  transition: border-color .2s, box-shadow .2s; }
+.pj-item:hover { border-color: #b9adf5; box-shadow: 0 10px 28px rgba(75, 55, 170, .13); }
+.pj-item > :not(.pj-thumb) { margin-left: 22px; margin-right: 22px; }
 .pj-item[hidden] { display: none; }
 
-.pj-thumb { position: relative; display: block; aspect-ratio: 545 / 307; overflow: hidden; border: 1px solid #1716220c; border-radius: 14px; background: #f5f5f8; }
+.pj-thumb { position: relative; display: block; aspect-ratio: 545 / 307; overflow: hidden; border-bottom: 1px solid #eceaf4; background: #f5f5f8; }
 .pj-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
 .pj-item:hover .pj-thumb img { transform: scale(1.035); }
 .pj-num { position: absolute; right: 12px; top: 12px; padding: 3px 8px; border-radius: 7px; background: rgba(28, 28, 40, .82); color: #fff;
@@ -66,7 +71,7 @@
 .pj-stack-more { border: 0; font-weight: 600; cursor: pointer; }
 .pj-stack-more:hover { background: #ececf2; color: var(--ink); }
 
-.pj-more { justify-self: start; display: inline-flex; align-items: center; gap: 4px; margin: 20px 0 0; color: #6335db; font-size: 14px; font-weight: 700; text-decoration: none; }
+.pj-item > .pj-more { justify-self: start; display: inline-flex; align-items: center; gap: 4px; margin: 20px 22px 0; color: #6335db; font-size: 14px; font-weight: 700; text-decoration: none; }
 .pj-more span { transition: transform .25s ease; }
 .pj-more:hover span, .pj-more:focus-visible span { transform: translateX(4px); }
 .pj-page a:focus-visible, .pj-stack-more:focus-visible { outline: 2px solid #6935ed; outline-offset: 3px; border-radius: 6px; }
@@ -81,7 +86,7 @@
 .pj-pages button[aria-current] { background: #eee9ff; color: #6237dc; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pj-thumb img, .pj-more span, .pj-tab { transition: none; }
+  .pj-item, .pj-thumb img, .pj-more span, .pj-tab { transition: none; }
 }
 
 /* ---- 1000px 이하: 1열 (시안 기준 최대 580px) ---- */
@@ -93,7 +98,7 @@
   .pj-bar { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 22px; }
   .pj-tab { padding: 10px 11px; font-size: clamp(13px, 3.7vw, 16px); }
   .pj-search { width: 100%; }
-  .pj-list { grid-template-columns: 1fr; row-gap: 40px; }
+  .pj-list { grid-template-columns: 1fr; row-gap: 28px; }
   .pj-item { display: block; }
   .pj-item[hidden] { display: none; }
   .pj-title { margin-top: 16px; }

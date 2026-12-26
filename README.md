@@ -126,7 +126,7 @@ stack_flow:
 architecture:
   caption: 구조 한두 줄 설명
   repo: https://github.com/owner/repo   # PR 번호 링크에 씀
-  solo: true                           # 1인 프로젝트면 표시 대신 「전체 직접 구현」
+  solo: true                           # 1인 프로젝트면 표시 대신 「기획부터 배포까지」
   layers:                              # 위에서 아래로 그린다
     - name: 서버
       host: Spring Boot · Java 21
@@ -160,7 +160,7 @@ architecture:
 
 ## 그 밖에 고칠 곳
 
-- About의 **Skills** 목록: `_data/skills.yml` (직접 맡아 쓴 기술만)
+- About의 **Skills** 목록: `_data/skills.yml` (프로젝트를 만들면서 사용한 기술)
 - 홈의 소개 문장, 타이핑 문구, 터미널 내용: `index.html`
 - 상단 메뉴 · 로고 · 파비콘 태그 · 눈동자 스크립트: `_layouts/default.html` (사이트 전체 검색은 뺐다. `/search/`는 Tech Blog로 이동)
 - Projects 제목 옆 손글씨 「zoohi's lab」: `_includes/zoohi-lab.html` (원본 SVG는 `assets/images/brand/`)

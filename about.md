@@ -11,7 +11,7 @@ permalink: /about/
 
 .ab-page {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--z, 1));
   padding: 4.5rem 1.5rem 5rem;
   overflow: hidden;
 }
@@ -23,9 +23,9 @@ permalink: /about/
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 100vw;
+  width: calc(100vw / var(--z, 1));
   height: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--z, 1));
   z-index: 0;
   pointer-events: none;
   background:
@@ -472,13 +472,14 @@ permalink: /about/
   color: #262430;
   font-size: 0.84rem;
   font-weight: 600;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
 }
 
 .ab-tech:hover {
-  transform: translateY(-4px);
-  border-color: rgba(106, 90, 255, 0.28);
-  box-shadow: 0 14px 30px rgba(75, 60, 180, 0.12);
+  background: #6b5aff;
+  border-color: #6b5aff;
+  color: #fff;
+  transform: translateY(-2px);
 }
 
 .ab-skill-lead {
@@ -979,7 +980,7 @@ permalink: /about/
         </svg>
         Skills
       </h2>
-      <p class="ab-skill-lead">프로젝트에서 직접 맡아 쓴 기술만 담았습니다.</p>
+      <p class="ab-skill-lead">프로젝트를 만들면서 사용한 기술입니다.</p>
       <div class="ab-skills">
 {% for g in site.data.skills %}        <div class="ab-skill-row">
           <div class="ab-skill-head"><span class="ab-skill-name">{{ g.group }}</span><span class="ab-skill-from">{{ g.from }}</span></div>

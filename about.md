@@ -877,8 +877,8 @@ permalink: /about/
 
         <p class="ab-intro">
           <span class="mk">&ldquo;</span>
-          사용자가 겪는 불편을 끝까지 따라가 원인을 찾고,<br>
-          고친 결과를 숫자로 확인하는 개발자입니다.
+          사용자가 겪는 불편을 끝까지 따라가<br>
+          원인을 찾고 해결하는 개발자입니다.
           <span class="mk">&rdquo;</span>
         </p>
 

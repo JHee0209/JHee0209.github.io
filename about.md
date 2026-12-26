@@ -940,10 +940,10 @@ permalink: /about/
 
       <div class="ab-trait ab-rise d4">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path><path d="M14 7l3 3"></path><path d="M12 20h8"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M12 8.5v7"></path><path d="M8.5 12h7"></path></svg>
         </div>
-        <h3>배운 건 글로 남겨요</h3>
-        <p>헷갈렸던 개념과 막혔던 문제를 적어 두고<br>필요할 때 다시 꺼내 봐요.</p>
+        <h3>불편하면 직접 만들어 봐요</h3>
+        <p>팀 프로젝트에서 이슈를 보기 불편해서<br>노선도로 보여 주는 IssuRO를 만들었어요.</p>
       </div>
 
       <div class="ab-trait ab-rise d5">

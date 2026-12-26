@@ -11,6 +11,8 @@
 .tb { --ink: #17151c; --text: #3b3f4a; --muted: #5f6672; --faint: #8b929c; --line: #e6e8ec; --brand: #6935ED;
   width: min(88%, 1200px); margin: 0 auto; padding: 4.2rem 0 6rem;
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); }
+/* 목록 화면만 한 단계 더 작게 (헤더는 다른 페이지와 같은 크기) */
+@media (min-width: 1025px) { .tb { zoom: 0.9; } }
 .tb button, .tb input { font-family: inherit; }
 
 /* ---- 머리: 제목 + 손글씨 메모 ---- */

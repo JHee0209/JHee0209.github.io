@@ -472,14 +472,6 @@ permalink: /about/
   color: #262430;
   font-size: 0.84rem;
   font-weight: 600;
-  transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
-}
-
-.ab-tech:hover {
-  background: #6b5aff;
-  border-color: #6b5aff;
-  color: #fff;
-  transform: translateY(-2px);
 }
 
 .ab-skill-lead {
@@ -500,7 +492,13 @@ permalink: /about/
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.75);
   border: 1px solid #eceaf6;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
+
+/* hover는 세부 기술이 아니라 네 영역 단위로 */
+.ab-skill-row:hover { background: #f1edff; border-color: #a99bff; box-shadow: 0 10px 26px rgba(90, 70, 210, 0.13); }
+.ab-skill-name { transition: color 0.2s; }
+.ab-skill-row:hover .ab-skill-name { color: #5b46e6; }
 
 .ab-skill-head {
   display: flex;
@@ -708,21 +706,21 @@ permalink: /about/
   justify-content: space-between;
   gap: 1.5rem;
   margin-top: 1.1rem;
-  padding: 1.5rem 1.6rem;
-  border-radius: 20px;
+  padding: 0.95rem 1.4rem;
+  border-radius: 18px;
   background: linear-gradient(120deg, #4a3aff, #7b6cf6);
   color: #fff;
   box-shadow: 0 16px 36px rgba(74, 58, 255, 0.25);
 }
-.ab-ct-text h2 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.ab-ct-text h2 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
 .ab-ct-text p { margin: 0.25rem 0 0; font-size: 0.88rem; opacity: 0.9; word-break: keep-all; }
 .ab-ct-links { display: flex; gap: 0.6rem; }
 .ab-ct-links a {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.75rem 1.1rem;
-  border-radius: 14px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
   text-decoration: none;
@@ -942,10 +940,10 @@ permalink: /about/
 
       <div class="ab-trait ab-rise d4">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20H2"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path><path d="M14 7l3 3"></path><path d="M12 20h8"></path></svg>
         </div>
-        <h3>일단 재 보고 고쳐요</h3>
-        <p>느린 것 같으면 감으로 고치기 전에 먼저 재 봐요.<br>방법이 여러 개면 같은 조건에서 비교해 보고 골라요.</p>
+        <h3>배운 건 글로 남겨요</h3>
+        <p>헷갈렸던 개념과 막혔던 문제를 적어 두고<br>필요할 때 다시 꺼내 봐요.</p>
       </div>
 
       <div class="ab-trait ab-rise d5">
